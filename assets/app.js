@@ -324,10 +324,12 @@
             ${typeof s.puntuacion === "number" ? `<div class="score"><span>Gancho</span><span class="meter"><i style="width:${Math.min(100, s.puntuacion * 10)}%"></i></span><b>${s.puntuacion.toFixed(1)}</b></div>` : ""}
             ${s.descripcion ? `<div class="desc">${esc(s.descripcion)}</div>` : ""}
             ${(s.hashtags || []).length ? `<div class="hash">${esc(s.hashtags.join(" "))}</div>` : ""}
+            ${s.comentario_fijado ? `<div class="desc" title="Publícalo y fíjalo nada más subir">📌 ${esc(s.comentario_fijado)}</div>` : ""}
             <div class="row">
               ${s.url ? `<a class="btn primary sm" href="${esc(s.url)}" download="${esc(s.archivo || s.id + ".mp4")}">${ico("download")}Descargar${s.peso_mb ? ` · ${Math.round(s.peso_mb)} MB` : ""}</a>` : ""}
               <button class="btn sm" data-copy="${esc(s.titulo)}">${ico("copy")}Título</button>
               <button class="btn sm" data-copy="${esc(texto)}">${ico("copy")}Texto</button>
+              ${s.comentario_fijado ? `<button class="btn sm" data-copy="${esc(s.comentario_fijado)}" title="${esc(s.comentario_fijado)}">${ico("copy")}Comentario fijado</button>` : ""}
             </div>
             <div class="plat">
               <button class="btn sm" data-mark="yt" aria-pressed="${yt}">${ico("youtube")}${yt ? "Subido" : "YouTube"}</button>
