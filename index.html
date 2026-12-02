@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1020">
   <meta name="robots" content="noindex">
   <title>Panel · Fábrica de vídeos</title>
@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/anillo.css">
 </head>
 <body>
   <header class="topbar">
@@ -31,27 +32,32 @@
 
   <div class="banner" id="banner" hidden></div>
 
-  <main>
-    <!-- Resumen de la ejecución -->
-    <section class="hero card" id="hero" aria-live="polite"></section>
+  <!-- Resumen limpio: canal, tema, progreso global con ETA y estado del PC -->
+  <section class="resumen" id="resumen" aria-live="polite"></section>
 
-    <!-- Agentes -->
-    <section>
-      <div class="section-head">
-        <h2>Agentes</h2>
-        <div class="legend">
-          <span><i class="st st-hecho"></i>Hecho</span>
-          <span><i class="st st-en_curso"></i>Trabajando</span>
-          <span><i class="st st-pendiente"></i>En cola</span>
-          <span><i class="st st-error"></i>Error</span>
+  <nav class="vistas" role="tablist" aria-label="Vistas">
+    <button class="on" data-vista="agentes" role="tab" aria-selected="true">Agentes</button>
+    <button data-vista="shorts" role="tab" aria-selected="false">Shorts <span class="cuenta" id="n-shorts"></span></button>
+    <button data-vista="historial" role="tab" aria-selected="false">Historial</button>
+  </nav>
+
+  <main>
+    <!-- Agentes: anillo 3D -->
+    <section class="vista on" id="v-agentes">
+      <div class="escena" id="escena" aria-label="Agentes del proceso. Toca uno para ver su ficha.">
+        <div class="anillo" id="anillo">
+          <div class="plataforma"></div>
+          <svg class="caminos" id="caminos" aria-hidden="true"></svg>
+          <div class="testigo" id="testigo" aria-hidden="true"><i></i></div>
+          <div id="monigotes"></div>
+          <div id="centro"></div>
         </div>
       </div>
-      <div class="pipeline" id="pipeline" aria-hidden="true"></div>
-      <div class="agents" id="agents"></div>
+      <p class="pista">Arrastra para girar · toca un agente para ver su ficha</p>
     </section>
 
-    <!-- Shorts -->
-    <section>
+    <!-- Shorts: la misma información de siempre -->
+    <section class="vista" id="v-shorts" hidden>
       <div class="section-head">
         <h2>Shorts para publicar</h2>
         <div class="seg" role="tablist" aria-label="Orden de los Shorts">
@@ -65,11 +71,15 @@
     </section>
 
     <!-- Historial -->
-    <section>
+    <section class="vista" id="v-historial" hidden>
       <div class="section-head"><h2>Últimos vídeos</h2></div>
       <div class="history card" id="history"></div>
     </section>
   </main>
+
+  <!-- Ficha del agente: hoja desde abajo (móvil) o tarjeta lateral (ordenador) -->
+  <div class="velo" id="velo" hidden></div>
+  <aside class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-nombre" hidden></aside>
 
   <footer>
     <span id="foot"></span>
