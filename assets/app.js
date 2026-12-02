@@ -172,7 +172,7 @@
     const trabajando = ((data && data.canales) || []).some((c) => c.ejecucion && c.ejecucion.estado === "en_curso");
     live.classList.remove("stale", "off");
     if (DEMO) { txt.textContent = "Ejemplo"; live.classList.add("stale"); }
-    else if (!lastOk) { txt.textContent = "Sin conexión"; live.classList.add("off"); }
+    else if (!lastOk) { txt.textContent = "Esperando al PC"; live.classList.add("off"); }
     else if (trabajando && age > 600) { txt.textContent = "PC sin señal"; live.classList.add("off"); }
     else if (trabajando) txt.textContent = "En directo";
     else { txt.textContent = "En reposo"; live.classList.add("stale"); }
@@ -397,11 +397,11 @@
   setInterval(() => { if (data && !document.querySelector("video:not([preload='none'])")) { const c = canal(); if (c) { renderHero(c); renderAgents(c); renderSync(); } } }, 15000);
 
   async function ciclo() {
-    await cargar();
+    const ok = await cargar();
     render();
     const trabajando = ((data && data.canales) || []).some((c) => c.ejecucion && c.ejecucion.estado === "en_curso");
     clearTimeout(timer);
-    timer = setTimeout(ciclo, (DEMO ? 15 : trabajando ? CFG.refresco_trabajando_s : CFG.refresco_reposo_s) * 1000);
+    timer = setTimeout(ciclo, (DEMO ? 15 : !ok ? 30 : trabajando ? CFG.refresco_trabajando_s : CFG.refresco_reposo_s) * 1000);
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) ciclo(); });
   ciclo();
