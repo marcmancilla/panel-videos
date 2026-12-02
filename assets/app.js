@@ -1,6 +1,6 @@
 /* Panel de control · Fábrica de vídeos
  * Lee estado.json (publicado por el PC en la rama "estado" del repositorio)
- * y pinta agentes, progreso, Shorts del día e historial.
+ * y pinta el anillo 3D de agentes, el progreso, los Shorts e historial.
  */
 (() => {
   "use strict";
@@ -139,17 +139,25 @@
   }
 
   // ---------- Render ----------
+  let vista = "agentes", fichaId = null;
+
   function render() {
     const c = canal();
     renderTabs();
     renderSync();
-    if (!c) { $("#hero").innerHTML = `<div class="empty">Aún no hay datos del PC.</div>`; return; }
+    if (!c) {
+      $("#resumen").innerHTML = `<div class="empty">Aún no hay datos del PC.</div>`;
+      return;
+    }
     document.documentElement.style.setProperty("--accent", c.color || "#22c55e");
-    renderHero(c);
-    renderAgents(c);
+    renderResumen(c);
+    renderAnillo(c);
     const reproduciendo = [...document.querySelectorAll(".short video")].some((v) => !v.paused);
     if (!reproduciendo) renderShorts(c);
     renderHistory(c);
+    if (fichaId) renderFicha(c, fichaId);
+    const n = ((c.shorts && c.shorts.items) || []).length;
+    $("#n-shorts").textContent = n ? n : "";
     $("#foot").textContent = DEMO
       ? "Modo ejemplo · configura el repositorio en config.js"
       : `Datos de ${CFG.repo} · rama ${CFG.rama_estado}`;
@@ -186,88 +194,209 @@
     else b.hidden = true;
   }
 
-  function renderHero(c) {
+  const ETIQ = { en_curso: "Trabajando", hecho: "Terminado", error: "Con error", inactivo: "En reposo", pendiente: "En cola", aviso: "Con avisos", saltado: "Saltado" };
+
+  // Arriba, solo lo esencial: canal, tema, progreso global con ETA y estado del PC.
+  function renderResumen(c) {
     const ej = c.ejecucion || { estado: "inactivo", agentes: [] };
     const k = calc(ej);
-    const enCurso = (ej.agentes || []).find((a) => a.estado === "en_curso");
-    const err = (ej.agentes || []).find((a) => a.estado === "error");
-    const labels = { en_curso: "Trabajando", hecho: "Terminado", error: "Con error", inactivo: "En reposo", pendiente: "En cola" };
     const v = c.video || {};
-    const r = 62, C = 2 * Math.PI * r;
-    const glow = { en_curso: "rgba(56,189,248,.22)", hecho: "rgba(34,197,94,.22)", error: "rgba(244,63,94,.22)" }[ej.estado] || "rgba(255,255,255,.06)";
-    $("#hero").style.setProperty("--glow", glow);
-
-    let now = "";
-    if (ej.estado === "en_curso" && enCurso) {
-      now = `<div class="now"><span class="ic">${ico(enCurso.id)}</span><span><b>${esc(enCurso.nombre || enCurso.id)}</b> · ${esc(enCurso.detalle || "trabajando")}</span></div>`;
-    } else if (ej.estado === "error" && (err || ej.mensaje)) {
-      now = `<div class="now"><span class="ic" style="background:rgba(244,63,94,.14);color:var(--err)">${ico("alert")}</span><span>${esc(ej.mensaje || (err && err.detalle) || "Algo ha fallado")}</span></div>`;
-    } else if (ej.mensaje) {
-      now = `<div class="now"><span class="ic" style="background:rgba(34,197,94,.14);color:var(--ok)">${ico("check")}</span><span>${esc(ej.mensaje)}</span></div>`;
-    }
-
-    const meta = [];
-    if (ej.inicio) meta.push(`Inicio <b>${fmtHora(D(ej.inicio))}</b>`);
-    if (ej.estado === "en_curso") meta.push(`Falta <b>${fmtDur((k.eta - Date.now()) / 1000)}</b>`, `Fin previsto <b>${fmtHora(k.eta)}</b>`);
-    if (ej.estado === "hecho" && ej.fin) meta.push(`Terminado <b>${fmtHora(D(ej.fin))}</b>`, ej.inicio ? `Duración <b>${fmtDur((D(ej.fin) - D(ej.inicio)) / 1000)}</b>` : "");
-    if (v.duracion_s) meta.push(`Vídeo <b>${fmtMMSS(v.duracion_s)}</b>`);
-    if (v.publicacion) meta.push(`Estreno <b>${fmtDia(D(v.publicacion))}, ${fmtHora(D(v.publicacion))}</b>`);
-
-    const acts = [];
-    if (v.url) acts.push(`<a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener">${ico("youtube")}Abrir en YouTube Studio</a>`);
-    if (v.visibilidad) acts.push(`<span class="pill ${v.visibilidad === "publico" ? "hecho" : "aviso"}">${v.visibilidad === "publico" ? "Público" : v.visibilidad === "programado" ? "Programado" : "Privado · pásalo a público"}</span>`);
-
-    $("#hero").innerHTML = `
-      <div>
-        <div class="kicker">${esc(c.nombre)} · ${ej.fecha_video ? fmtDia(D(ej.fecha_video + "T12:00:00")) : "sin ejecución"} <span class="pill ${esc(ej.estado)}">${labels[ej.estado] || ej.estado}</span></div>
-        <h3>${esc(v.titulo || ej.tema || "Esperando el siguiente vídeo")}</h3>
-        <div class="meta">${meta.filter(Boolean).map((m) => `<span>${m}</span>`).join("")}</div>
-        ${now}
-        ${acts.length ? `<div class="actions">${acts.join("")}</div>` : ""}
+    const pc = data && data.pc;
+    const bat = pc && typeof pc.bateria === "number"
+      ? `<span class="pcst ${pc.enchufado === false && pc.bateria < 40 ? "mal" : ""}" title="Estado del PC">${pc.enchufado === false ? "🔋" : "🔌"} ${pc.bateria} %</span>` : "";
+    let pie = "";
+    if (ej.estado === "en_curso") pie = `Falta <b>${fmtDur((k.eta - Date.now()) / 1000)}</b> · fin <b>${fmtHora(k.eta)}</b>`;
+    else if (ej.estado === "hecho" && ej.fin) pie = `Terminado a las <b>${fmtHora(D(ej.fin))}</b>${v.publicacion ? ` · estreno <b>${fmtDia(D(v.publicacion))}, ${fmtHora(D(v.publicacion))}</b>` : ""}`;
+    else if (ej.estado === "error") pie = esc(ej.mensaje || "Algo ha fallado: toca el agente en rojo");
+    else pie = "Esperando la próxima ejecución";
+    $("#resumen").className = `resumen ${esc(ej.estado)}`;
+    $("#resumen").innerHTML = `
+      <div class="r-top">
+        <span class="r-canal"><span class="sw" style="background:${esc(c.color || "#22c55e")}"></span>${esc(c.nombre)}</span>
+        <span class="pill ${esc(ej.estado)}">${ETIQ[ej.estado] || esc(ej.estado)}</span>
+        ${bat}
       </div>
-      <div class="ring" role="img" aria-label="Progreso ${k.pct} %">
-        <svg viewBox="0 0 150 150">
-          <defs><linearGradient id="grad" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="${esc(c.color || "#22c55e")}"/></linearGradient></defs>
-          <circle class="bg" cx="75" cy="75" r="${r}"/>
-          <circle class="fg" cx="75" cy="75" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - k.pct / 100)}"/>
-        </svg>
-        <div class="c"><div class="pct">${k.pct}%</div><div class="lbl">${ej.estado === "en_curso" ? `fin ${fmtHora(k.eta)}` : labels[ej.estado] || ""}</div></div>
-      </div>`;
+      <h2 class="r-tema">${esc(v.titulo || ej.tema || "Esperando el siguiente vídeo")}</h2>
+      <div class="r-barra" role="progressbar" aria-valuenow="${k.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${k.pct}%"></i></div>
+      <div class="r-pie"><b class="r-pct">${k.pct}%</b><span>${pie}</span>
+        ${v.url ? `<a class="r-link" href="${esc(v.url)}" target="_blank" rel="noopener">${ico("youtube")}Studio</a>` : ""}</div>`;
   }
 
-  function renderAgents(c) {
-    const ags = (c.ejecucion && c.ejecucion.agentes) || [];
-    $("#pipeline").innerHTML = ags.map((a) => `<span class="${esc(a.estado)}" title="${esc(a.nombre || a.id)}"></span>`).join("");
-    if (!ags.length) { $("#agents").innerHTML = `<div class="empty">Sin agentes que mostrar todavía.</div>`; return; }
-    $("#agents").innerHTML = ags.map((a) => {
-      const est = a.estimado_s || 60;
-      let times = "", bar = "";
-      if (a.estado === "en_curso") {
-        times = `<span>${ico("clock", "")} ${fmtDur(a._trans || 0)}</span><span>quedan ~${fmtDur(a._rest || 0)}</span>`;
-        bar = `<div class="bar"><i style="width:${Math.round((a._p || 0) * 100)}%"></i></div>`;
-      } else if ((a.estado === "hecho" || a.estado === "aviso") && a.inicio && a.fin) {
-        times = `<span>${fmtHora(D(a.fin))}</span><span>tardó ${fmtDur((D(a.fin) - D(a.inicio)) / 1000)}</span>`;
-      } else if (a.estado === "pendiente") {
-        times = `<span>En cola</span><span>~${fmtDur(est)}</span>`;
-      } else if (a.estado === "error") {
-        times = `<span>Falló ${a.fin ? fmtHora(D(a.fin)) : ""}</span><span></span>`;
-      }
-      const badge = { hecho: "check", aviso: "alert", error: "x" }[a.estado];
-      return `
-        <article class="agent ${esc(a.estado)}">
-          <div class="ic">${ico(a.id)}${badge ? `<span class="badge">${ico(badge)}</span>` : ""}</div>
-          <div>
-            <div class="name">${esc(a.nombre || a.id)}</div>
-            <div class="role">${esc(a.rol || ROLES[a.id] || "")}</div>
-            <div class="det">${esc(a.detalle || (a.estado === "pendiente" ? "Esperando su turno" : ""))}</div>
-            <div class="times">${times}</div>
-          </div>
-          ${bar}
-        </article>`;
-    }).join("");
-    // los iconos de reloj dentro de .times son pequeños
-    document.querySelectorAll(".agent .times svg").forEach((s) => { s.style.width = "12px"; s.style.height = "12px"; s.style.verticalAlign = "-2px"; });
+  // ---------- Anillo 3D ----------
+  const INCL = 58;                      // inclinación de la plataforma (grados)
+  let rot = 0, autoGiro = true, pausaHasta = 0, testigoAng = null, testigoDestino = null;
+  const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function radio() {
+    const e = $("#escena"), w = e.clientWidth || 360, h = e.clientHeight || 480;
+    return Math.max(112, Math.min(w * 0.38, h * 0.46, 300));
   }
+  const angulo = (i, n) => (i / n) * 360 - 90; // el primero arriba, sentido horario
+
+  function lento(a) {
+    if (a.estado !== "en_curso" || !a.inicio) return false;
+    return (Date.now() - D(a.inicio)) / 1000 > 2 * Math.max(1, a.estimado_s || 60);
+  }
+  const claseEstado = (a) => (lento(a) ? "lento" : a.estado || "pendiente");
+
+  function renderAnillo(c) {
+    const ags = ((c.ejecucion && c.ejecucion.agentes) || []).filter((a) => a.id !== "analista");
+    const analista = ((c.ejecucion && c.ejecucion.agentes) || []).find((a) => a.id === "analista");
+    const R = radio(), n = Math.max(1, ags.length);
+    const an = $("#anillo");
+    an.style.setProperty("--R", `${R}px`);
+    an.style.setProperty("--incl", `${INCL}deg`);
+    an.style.setProperty("--s", Math.max(0.58, Math.min(1, R / 250)).toFixed(2));  // monigotes a escala del anillo
+    if (!ags.length) {
+      $("#monigotes").innerHTML = "";
+      $("#caminos").innerHTML = "";
+      $("#centro").innerHTML = `<div class="centro-txt">Sin agentes todavía</div>`;
+      $("#testigo").hidden = true;
+      return;
+    }
+    // caminos: un arco de puntos entre cada agente y el siguiente (el sentido del proceso)
+    const S = 2 * R + 80, o = S / 2;
+    const arc = (i) => {
+      const a1 = (angulo(i, n) + 6) * Math.PI / 180, a2 = (angulo(i + 1, n) - 6) * Math.PI / 180;
+      return `M ${o + R * Math.cos(a1)} ${o + R * Math.sin(a1)} A ${R} ${R} 0 0 1 ${o + R * Math.cos(a2)} ${o + R * Math.sin(a2)}`;
+    };
+    const svg = $("#caminos");
+    svg.setAttribute("viewBox", `0 0 ${S} ${S}`);
+    svg.style.width = svg.style.height = `${S}px`;
+    svg.innerHTML = ags.slice(0, -1).map((a, i) => {
+      const sig = ags[i + 1];
+      const cls = a.estado === "hecho" || a.estado === "aviso" || a.estado === "saltado"
+        ? (sig.estado === "en_curso" ? "activo" : sig.estado === "pendiente" ? "" : "hecho") : "";
+      return `<path class="camino ${cls}" d="${arc(i)}"/>`;
+    }).join("");
+
+    // monigotes (se reutilizan los nodos para que las animaciones no se reinicien)
+    const cont = $("#monigotes");
+    if (cont.children.length !== ags.length) cont.innerHTML = ags.map(() => `<button class="mono"></button>`).join("");
+    ags.forEach((a, i) => {
+      const el = cont.children[i];
+      const ang = angulo(i, n) * Math.PI / 180;
+      const st = claseEstado(a);
+      const p = a.estado === "en_curso" ? Math.round((a._p || 0) * 100) : null;
+      el.className = `mono ${st}`;
+      el.dataset.agente = a.id;
+      el.setAttribute("aria-label", `${a.nombre || a.id}: ${ETIQ[a.estado] || a.estado}`);
+      el.style.left = `${R + 40 + R * Math.cos(ang)}px`;
+      el.style.top = `${R + 40 + R * Math.sin(ang)}px`;
+      const badge = { hecho: "check", aviso: "alert", error: "x", lento: "alert" }[st];
+      el.innerHTML = `
+        ${p !== null ? `<span class="suelo" style="--p:${p}"></span>` : ""}
+        <span class="figura">
+          <svg class="cuerpo" viewBox="0 0 60 84" aria-hidden="true">
+            <ellipse class="sombra" cx="30" cy="80" rx="18" ry="4"/>
+            <rect class="torso" x="12" y="34" width="36" height="42" rx="14"/>
+            <circle class="cabeza" cx="30" cy="20" r="15"/>
+            <circle class="ojo" cx="25" cy="19" r="2.2"/><circle class="ojo" cx="35" cy="19" r="2.2"/>
+            <path class="boca" d="M24 25 q6 5 12 0"/>
+          </svg>
+          <span class="emblema">${ico(a.id)}</span>
+          ${badge ? `<span class="insignia">${ico(badge)}</span>` : ""}
+          ${p !== null ? `<span class="pct">${p}%</span>` : ""}
+        </span>
+        <span class="nombre">${esc(a.nombre || a.id)}</span>`;
+    });
+
+    // analista (aparte, en el centro, si viene en los datos)
+    $("#centro").innerHTML = analista
+      ? `<button class="mono centro ${claseEstado(analista)}" data-agente="analista" aria-label="Analista">
+           <span class="figura"><span class="emblema grande">${ico("analista")}</span></span><span class="nombre">Analista</span></button>`
+      : "";
+
+    // el testigo: va del que terminó al que trabaja y se queda brillando en él
+    const cur = ags.findIndex((a) => a.estado === "en_curso");
+    const t = $("#testigo");
+    if (cur < 0) { t.hidden = true; testigoAng = null; testigoDestino = null; return; }
+    t.hidden = false;
+    const dest = angulo(cur, n);
+    if (testigoAng === null) testigoAng = cur > 0 && !reducido.matches ? angulo(cur - 1, n) : dest;
+    testigoDestino = dest;
+  }
+
+  function posTestigo() {
+    const t = $("#testigo");
+    if (t.hidden || testigoAng === null) return;
+    if (testigoDestino !== null && Math.abs(testigoDestino - testigoAng) > 0.2) {
+      testigoAng += (testigoDestino - testigoAng) * (reducido.matches ? 1 : 0.035);
+    } else if (testigoDestino !== null) testigoAng = testigoDestino;
+    const R = radio(), a = testigoAng * Math.PI / 180;
+    t.style.left = `${R + 40 + R * Math.cos(a)}px`;
+    t.style.top = `${R + 40 + R * Math.sin(a)}px`;
+    t.classList.toggle("llego", testigoAng === testigoDestino);
+  }
+
+  // giro suave del anillo; se para al tocar y se puede girar arrastrando
+  function bucle() {
+    if (autoGiro && !reducido.matches && Date.now() > pausaHasta && vista === "agentes" && !fichaId) rot += 0.06;
+    $("#anillo").style.setProperty("--rot", `${rot}deg`);
+    posTestigo();
+    requestAnimationFrame(bucle);
+  }
+  (function arrastre() {
+    const esc_ = $("#escena");
+    let x0 = null, r0 = 0, movido = false;
+    esc_.addEventListener("pointerdown", (e) => { x0 = e.clientX; r0 = rot; movido = false; pausaHasta = Date.now() + 8000; });
+    window.addEventListener("pointermove", (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 4) { movido = true; rot = r0 - dx * 0.35; }
+    });
+    window.addEventListener("pointerup", () => { x0 = null; pausaHasta = Date.now() + 8000; });
+    esc_.addEventListener("click", (e) => { if (movido) { e.stopPropagation(); e.preventDefault(); movido = false; } }, true);
+  })();
+
+  // ---------- Ficha del agente ----------
+  function renderFicha(c, id) {
+    const a = ((c.ejecucion && c.ejecucion.agentes) || []).find((x) => x.id === id);
+    if (!a) { cerrarFicha(); return; }
+    const est = Math.max(1, a.estimado_s || 60);
+    const filas = [];
+    const st = claseEstado(a);
+    if (a.inicio) filas.push(["Inicio", fmtHora(D(a.inicio))]);
+    if (a.estado === "en_curso") {
+      const lleva = a._trans || (a.inicio ? (Date.now() - D(a.inicio)) / 1000 : 0);
+      filas.push(["Lleva", fmtDur(lleva)], ["Estimado", `~${fmtDur(est)}`],
+        ["Termina", `${fmtHora(new Date(Date.now() + (a._rest || 0) * 1000))} (quedan ~${fmtDur(a._rest || 0)})`]);
+    } else if (a.fin && a.inicio) filas.push(["Fin", fmtHora(D(a.fin))], ["Tardó", fmtDur((D(a.fin) - D(a.inicio)) / 1000)], ["Estimado", `~${fmtDur(est)}`]);
+    else filas.push(["Estimado", `~${fmtDur(est)}`]);
+    const p = a.estado === "en_curso" ? Math.round((a._p || 0) * 100) : (a.estado === "hecho" ? 100 : 0);
+    $("#ficha").innerHTML = `
+      <div class="f-asa" aria-hidden="true"></div>
+      <button class="f-cerrar btn sm" data-cerrar aria-label="Cerrar">${ico("x")}</button>
+      <div class="f-cab">
+        <span class="f-ic ${esc(st)}">${ico(a.id)}</span>
+        <div><h3 id="ficha-nombre">${esc(a.nombre || a.id)}</h3><p>${esc(a.rol || ROLES[a.id] || "")}</p></div>
+      </div>
+      <span class="pill ${esc(a.estado)}">${st === "lento" ? "Tardando más de lo normal" : ETIQ[a.estado] || esc(a.estado)}</span>
+      <p class="f-det">${esc(a.detalle || (a.estado === "pendiente" ? "Esperando su turno" : "Sin detalles"))}</p>
+      <div class="f-barra"><i style="width:${p}%"></i></div>
+      <dl class="f-datos">${filas.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}${a.estado === "en_curso" ? `<dt>Progreso</dt><dd>${p} %</dd>` : ""}</dl>`;
+  }
+  function abrirFicha(id) {
+    fichaId = id;
+    const c = canal(); if (!c) return;
+    renderFicha(c, id);
+    $("#ficha").hidden = false; $("#velo").hidden = false;
+    requestAnimationFrame(() => { $("#ficha").classList.add("abierta"); $("#velo").classList.add("on"); });
+    pausaHasta = Date.now() + 8000;
+  }
+  function cerrarFicha() {
+    fichaId = null;
+    $("#ficha").classList.remove("abierta"); $("#velo").classList.remove("on");
+    setTimeout(() => { if (!fichaId) { $("#ficha").hidden = true; $("#velo").hidden = true; } }, 250);
+  }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && fichaId) cerrarFicha(); });
+
+  function cambiarVista(v) {
+    vista = v;
+    document.querySelectorAll("[data-vista]").forEach((b) => { const on = b.dataset.vista === v; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    document.querySelectorAll(".vista").forEach((s) => { const on = s.id === `v-${v}`; s.hidden = !on; s.classList.toggle("on", on); });
+  }
+
 
   // Marcas de "ya subido" guardadas en este navegador.
   const marcaKey = (id, p) => `panel.subido.${id}.${p}`;
@@ -360,6 +489,12 @@
   }
 
   document.addEventListener("click", async (e) => {
+    const vb = e.target.closest("[data-vista]");
+    if (vb) { cambiarVista(vb.dataset.vista); return; }
+    const ag = e.target.closest("[data-agente]");
+    if (ag) { abrirFicha(ag.dataset.agente); return; }
+    if (e.target.closest("[data-cerrar]") || e.target.id === "velo") { cerrarFicha(); return; }
+
     const tab = e.target.closest("[data-canal]");
     if (tab) { canalId = tab.dataset.canal; localStorage.setItem("panel.canal", canalId); render(); return; }
 
@@ -397,7 +532,9 @@
     const cd = document.querySelector("[data-cd]");
     if (cd) { const f = (D(cd.dataset.cd) - Date.now()) / 1000; cd.textContent = f > 0 ? fmtDur(f) : "¡Ahora!"; }
   }, 1000);
-  setInterval(() => { if (data && !document.querySelector("video:not([preload='none'])")) { const c = canal(); if (c) { renderHero(c); renderAgents(c); renderSync(); } } }, 15000);
+  setInterval(() => { if (data) { const c = canal(); if (c) { renderResumen(c); renderAnillo(c); renderSync(); if (fichaId) renderFicha(c, fichaId); } } }, 15000);
+  window.addEventListener("resize", () => { const c = canal(); if (c) renderAnillo(c); });
+  requestAnimationFrame(bucle);
 
   async function ciclo() {
     const ok = await cargar();
