@@ -319,6 +319,7 @@
             ${s.duracion_s ? `<span class="chip dur">${fmtMMSS(s.duracion_s)}</span>` : ""}
           </div>
           <div class="body">
+            ${s.video ? `<span class="chip" style="margin-bottom:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(s.video)}">${esc(s.video)}</span>` : ""}
             <div class="title">${esc(s.titulo)}</div>
             ${typeof s.puntuacion === "number" ? `<div class="score"><span>Gancho</span><span class="meter"><i style="width:${Math.min(100, s.puntuacion * 10)}%"></i></span><b>${s.puntuacion.toFixed(1)}</b></div>` : ""}
             ${s.descripcion ? `<div class="desc">${esc(s.descripcion)}</div>` : ""}
