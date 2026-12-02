@@ -1,0 +1,465 @@
+/* Panel de control · Fábrica de vídeos
+ * Lee estado.json (publicado por el PC en la rama "estado" del repositorio)
+ * y pinta agentes, progreso, Shorts del día e historial.
+ */
+(() => {
+  "use strict";
+
+  const CFG = Object.assign({
+    repo: "", rama_estado: "estado", archivo_estado: "estado.json",
+    refresco_trabajando_s: 45, refresco_reposo_s: 300, zona: "Europe/Madrid"
+  }, window.PANEL_CONFIG || {});
+
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("repo")) CFG.repo = qs.get("repo");
+  const DEMO = qs.has("demo") || !CFG.repo;
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ---------- Iconos (trazos estilo Lucide, MIT) ----------
+  const P = {
+    tendencias: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+    editor: '<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
+    investigador: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    guionista: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    revisor: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+    verificador: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+    locutor: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+    musical: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    imagenes: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+    subtitulos: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/>',
+    montador: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/>',
+    miniaturas: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/>',
+    seo: '<path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l8.59-8.59a1 1 0 0 0 0-1.41Z"/><circle cx="7" cy="7" r="1.5"/>',
+    clipper: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>',
+    calidad: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+    publicador: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><path d="M12 3v12"/>',
+    analista: '<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
+    agente: '<rect width="16" height="12" x="4" y="8" rx="2"/><path d="M12 8V4H8M2 14h2M20 14h2M15 13v2M9 13v2"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/>',
+    copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+    film: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/>',
+    youtube: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+    tiktok: '<path d="M9 12a4 4 0 1 0 4 4V2a5 5 0 0 0 5 5"/>',
+    external: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    play: '<path d="M6 4l14 8-14 8z"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'
+  };
+  const ico = (k, extra = "") => `<svg class="i ${extra}" viewBox="0 0 24 24" aria-hidden="true">${P[k] || P.agente}</svg>`;
+
+  const ROLES = {
+    tendencias: "Detecta temas virales", editor: "Elige el tema del día", investigador: "Reúne fuentes",
+    guionista: "Escribe el guion", revisor: "Revisa el guion", verificador: "Comprueba cada cifra",
+    locutor: "Pone la voz", musical: "Elige la música", imagenes: "Busca clips e imágenes",
+    subtitulos: "Sincroniza subtítulos", montador: "Monta el vídeo", miniaturas: "Miniatura y título",
+    seo: "Título, descripción y etiquetas", clipper: "Corta los Shorts", calidad: "Control de calidad final",
+    publicador: "Sube y programa", analista: "Aprende de las estadísticas"
+  };
+
+  // ---------- Tiempo ----------
+  const fmtHora = (d) => new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: CFG.zona }).format(d);
+  const fmtDia = (d) => new Intl.DateTimeFormat("es-ES", { weekday: "short", day: "numeric", month: "short", timeZone: CFG.zona }).format(d);
+  const diaKey = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: CFG.zona }).format(d);
+  const fmtDur = (s) => {
+    s = Math.max(0, Math.round(s));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+    if (h) return `${h} h ${String(m).padStart(2, "0")} min`;
+    if (m) return `${m} min${m < 10 && ss ? ` ${ss} s` : ""}`;
+    return `${ss} s`;
+  };
+  const fmtMMSS = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+  const fmtRel = (d) => {
+    const diff = (d - Date.now()) / 1000, a = Math.abs(diff);
+    const t = a < 60 ? "unos segundos" : a < 3600 ? `${Math.round(a / 60)} min` : a < 86400 ? fmtDur(a) : `${Math.round(a / 86400)} días`;
+    return diff >= 0 ? `dentro de ${t}` : `hace ${t}`;
+  };
+  const D = (x) => (x ? new Date(x) : null);
+
+  // ---------- Estado ----------
+  let data = null, canalId = localStorage.getItem("panel.canal") || null, orden = "hora";
+  let etag = null, lastOk = 0, timer = null, usarRaw = false;
+
+  async function cargar() {
+    if (DEMO) { data = demo(); lastOk = Date.now(); return true; }
+    const [owner, repo] = CFG.repo.split("/");
+    try {
+      let res;
+      if (!usarRaw) {
+        const url = `https://api.github.com/repos/${owner}/${repo}/contents/${CFG.archivo_estado}?ref=${encodeURIComponent(CFG.rama_estado)}`;
+        const h = { Accept: "application/vnd.github.raw+json" };
+        if (etag) h["If-None-Match"] = etag;
+        res = await fetch(url, { headers: h, cache: "no-store" });
+        if (res.status === 304) { lastOk = Date.now(); return true; }
+        if (res.status === 403 || res.status === 429) { usarRaw = true; setTimeout(() => (usarRaw = false), 15 * 60 * 1000); }
+        else if (res.ok) etag = res.headers.get("ETag");
+      }
+      if (usarRaw) {
+        res = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${CFG.rama_estado}/${CFG.archivo_estado}?t=${Date.now()}`, { cache: "no-store" });
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      data = await res.json();
+      lastOk = Date.now();
+      return true;
+    } catch (e) {
+      console.warn("No se pudo leer el estado:", e);
+      return false;
+    }
+  }
+
+  function canal() {
+    const cs = (data && data.canales) || [];
+    return cs.find((c) => c.id === canalId) || cs.find((c) => c.ejecucion && c.ejecucion.estado === "en_curso") || cs[0] || null;
+  }
+
+  // Progreso y ETA a partir de los tiempos estimados de cada agente.
+  function calc(ej) {
+    const ags = (ej && ej.agentes) || [];
+    let total = 0, hecho = 0, restante = 0;
+    const now = Date.now();
+    for (const a of ags) {
+      const est = Math.max(1, a.estimado_s || 60);
+      total += est;
+      if (a.estado === "hecho" || a.estado === "aviso" || a.estado === "saltado") { hecho += est; continue; }
+      if (a.estado === "en_curso") {
+        const trans = a.inicio ? (now - D(a.inicio)) / 1000 : 0;
+        const p = typeof a.progreso === "number" ? a.progreso : Math.min(0.95, trans / est);
+        a._p = p; a._trans = trans; a._rest = Math.max(est * (1 - p), est - trans, 0);
+        hecho += est * p; restante += a._rest;
+      } else if (a.estado !== "error") restante += est;
+    }
+    const pct = total ? Math.round((hecho / total) * 100) : 0;
+    const eta = ej && ej.eta_fin ? D(ej.eta_fin) : new Date(now + restante * 1000);
+    return { pct: ej && ej.estado === "hecho" ? 100 : Math.min(99, pct), eta, restante };
+  }
+
+  // ---------- Render ----------
+  function render() {
+    const c = canal();
+    renderTabs();
+    renderSync();
+    if (!c) { $("#hero").innerHTML = `<div class="empty">Aún no hay datos del PC.</div>`; return; }
+    document.documentElement.style.setProperty("--accent", c.color || "#22c55e");
+    renderHero(c);
+    renderAgents(c);
+    const reproduciendo = [...document.querySelectorAll(".short video")].some((v) => !v.paused);
+    if (!reproduciendo) renderShorts(c);
+    renderHistory(c);
+    $("#foot").textContent = DEMO
+      ? "Modo ejemplo · configura el repositorio en config.js"
+      : `Datos de ${CFG.repo} · rama ${CFG.rama_estado}`;
+  }
+
+  function renderTabs() {
+    const cs = (data && data.canales) || [];
+    const cur = canal();
+    $("#canales").innerHTML = cs.map((c) => `
+      <button class="tab ${cur && c.id === cur.id ? "on" : ""}" data-canal="${esc(c.id)}" role="tab">
+        <span class="sw" style="background:${esc(c.color || "#22c55e")}"></span>${esc(c.nombre)}
+        ${c.ejecucion && c.ejecucion.estado === "en_curso" ? '<span class="run-dot" title="Trabajando"></span>' : ""}
+      </button>`).join("");
+  }
+
+  function renderSync() {
+    const live = $("#live"), txt = $("#live-txt");
+    const upd = data && data.actualizado ? D(data.actualizado) : null;
+    const age = upd ? (Date.now() - upd) / 1000 : Infinity;
+    const trabajando = ((data && data.canales) || []).some((c) => c.ejecucion && c.ejecucion.estado === "en_curso");
+    live.classList.remove("stale", "off");
+    if (DEMO) { txt.textContent = "Ejemplo"; live.classList.add("stale"); }
+    else if (!lastOk) { txt.textContent = "Sin conexión"; live.classList.add("off"); }
+    else if (trabajando && age > 600) { txt.textContent = "PC sin señal"; live.classList.add("off"); }
+    else if (trabajando) txt.textContent = "En directo";
+    else { txt.textContent = "En reposo"; live.classList.add("stale"); }
+    $("#sync").textContent = upd ? `Actualizado ${fmtRel(upd)} · ${fmtHora(upd)}` : "Esperando datos…";
+
+    const b = $("#banner");
+    const pc = data && data.pc;
+    if (DEMO) { b.hidden = false; b.textContent = "Estás viendo datos de ejemplo. Cuando pongas tu repositorio en config.js, verás el estado real del PC."; }
+    else if (trabajando && age > 600) { b.hidden = false; b.textContent = `El PC no envía datos desde ${fmtRel(upd)}. Puede estar apagado, suspendido o sin conexión.`; }
+    else if (pc && pc.enchufado === false && typeof pc.bateria === "number" && pc.bateria < 40) { b.hidden = false; b.textContent = `El PC está con batería (${pc.bateria} %) y sin enchufar. Conéctalo para que no se corte el vídeo.`; }
+    else b.hidden = true;
+  }
+
+  function renderHero(c) {
+    const ej = c.ejecucion || { estado: "inactivo", agentes: [] };
+    const k = calc(ej);
+    const enCurso = (ej.agentes || []).find((a) => a.estado === "en_curso");
+    const err = (ej.agentes || []).find((a) => a.estado === "error");
+    const labels = { en_curso: "Trabajando", hecho: "Terminado", error: "Con error", inactivo: "En reposo", pendiente: "En cola" };
+    const v = c.video || {};
+    const r = 62, C = 2 * Math.PI * r;
+    const glow = { en_curso: "rgba(56,189,248,.22)", hecho: "rgba(34,197,94,.22)", error: "rgba(244,63,94,.22)" }[ej.estado] || "rgba(255,255,255,.06)";
+    $("#hero").style.setProperty("--glow", glow);
+
+    let now = "";
+    if (ej.estado === "en_curso" && enCurso) {
+      now = `<div class="now"><span class="ic">${ico(enCurso.id)}</span><span><b>${esc(enCurso.nombre || enCurso.id)}</b> · ${esc(enCurso.detalle || "trabajando")}</span></div>`;
+    } else if (ej.estado === "error" && (err || ej.mensaje)) {
+      now = `<div class="now"><span class="ic" style="background:rgba(244,63,94,.14);color:var(--err)">${ico("alert")}</span><span>${esc(ej.mensaje || (err && err.detalle) || "Algo ha fallado")}</span></div>`;
+    } else if (ej.mensaje) {
+      now = `<div class="now"><span class="ic" style="background:rgba(34,197,94,.14);color:var(--ok)">${ico("check")}</span><span>${esc(ej.mensaje)}</span></div>`;
+    }
+
+    const meta = [];
+    if (ej.inicio) meta.push(`Inicio <b>${fmtHora(D(ej.inicio))}</b>`);
+    if (ej.estado === "en_curso") meta.push(`Falta <b>${fmtDur((k.eta - Date.now()) / 1000)}</b>`, `Fin previsto <b>${fmtHora(k.eta)}</b>`);
+    if (ej.estado === "hecho" && ej.fin) meta.push(`Terminado <b>${fmtHora(D(ej.fin))}</b>`, ej.inicio ? `Duración <b>${fmtDur((D(ej.fin) - D(ej.inicio)) / 1000)}</b>` : "");
+    if (v.duracion_s) meta.push(`Vídeo <b>${fmtMMSS(v.duracion_s)}</b>`);
+    if (v.publicacion) meta.push(`Estreno <b>${fmtDia(D(v.publicacion))}, ${fmtHora(D(v.publicacion))}</b>`);
+
+    const acts = [];
+    if (v.url) acts.push(`<a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener">${ico("youtube")}Abrir en YouTube Studio</a>`);
+    if (v.visibilidad) acts.push(`<span class="pill ${v.visibilidad === "publico" ? "hecho" : "aviso"}">${v.visibilidad === "publico" ? "Público" : v.visibilidad === "programado" ? "Programado" : "Privado · pásalo a público"}</span>`);
+
+    $("#hero").innerHTML = `
+      <div>
+        <div class="kicker">${esc(c.nombre)} · ${ej.fecha_video ? fmtDia(D(ej.fecha_video + "T12:00:00")) : "sin ejecución"} <span class="pill ${esc(ej.estado)}">${labels[ej.estado] || ej.estado}</span></div>
+        <h3>${esc(v.titulo || ej.tema || "Esperando el siguiente vídeo")}</h3>
+        <div class="meta">${meta.filter(Boolean).map((m) => `<span>${m}</span>`).join("")}</div>
+        ${now}
+        ${acts.length ? `<div class="actions">${acts.join("")}</div>` : ""}
+      </div>
+      <div class="ring" role="img" aria-label="Progreso ${k.pct} %">
+        <svg viewBox="0 0 150 150">
+          <defs><linearGradient id="grad" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="${esc(c.color || "#22c55e")}"/></linearGradient></defs>
+          <circle class="bg" cx="75" cy="75" r="${r}"/>
+          <circle class="fg" cx="75" cy="75" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - k.pct / 100)}"/>
+        </svg>
+        <div class="c"><div class="pct">${k.pct}%</div><div class="lbl">${ej.estado === "en_curso" ? `fin ${fmtHora(k.eta)}` : labels[ej.estado] || ""}</div></div>
+      </div>`;
+  }
+
+  function renderAgents(c) {
+    const ags = (c.ejecucion && c.ejecucion.agentes) || [];
+    $("#pipeline").innerHTML = ags.map((a) => `<span class="${esc(a.estado)}" title="${esc(a.nombre || a.id)}"></span>`).join("");
+    if (!ags.length) { $("#agents").innerHTML = `<div class="empty">Sin agentes que mostrar todavía.</div>`; return; }
+    $("#agents").innerHTML = ags.map((a) => {
+      const est = a.estimado_s || 60;
+      let times = "", bar = "";
+      if (a.estado === "en_curso") {
+        times = `<span>${ico("clock", "")} ${fmtDur(a._trans || 0)}</span><span>quedan ~${fmtDur(a._rest || 0)}</span>`;
+        bar = `<div class="bar"><i style="width:${Math.round((a._p || 0) * 100)}%"></i></div>`;
+      } else if ((a.estado === "hecho" || a.estado === "aviso") && a.inicio && a.fin) {
+        times = `<span>${fmtHora(D(a.fin))}</span><span>tardó ${fmtDur((D(a.fin) - D(a.inicio)) / 1000)}</span>`;
+      } else if (a.estado === "pendiente") {
+        times = `<span>En cola</span><span>~${fmtDur(est)}</span>`;
+      } else if (a.estado === "error") {
+        times = `<span>Falló ${a.fin ? fmtHora(D(a.fin)) : ""}</span><span></span>`;
+      }
+      const badge = { hecho: "check", aviso: "alert", error: "x" }[a.estado];
+      return `
+        <article class="agent ${esc(a.estado)}">
+          <div class="ic">${ico(a.id)}${badge ? `<span class="badge">${ico(badge)}</span>` : ""}</div>
+          <div>
+            <div class="name">${esc(a.nombre || a.id)}</div>
+            <div class="role">${esc(a.rol || ROLES[a.id] || "")}</div>
+            <div class="det">${esc(a.detalle || (a.estado === "pendiente" ? "Esperando su turno" : ""))}</div>
+            <div class="times">${times}</div>
+          </div>
+          ${bar}
+        </article>`;
+    }).join("");
+    // los iconos de reloj dentro de .times son pequeños
+    document.querySelectorAll(".agent .times svg").forEach((s) => { s.style.width = "12px"; s.style.height = "12px"; s.style.verticalAlign = "-2px"; });
+  }
+
+  // Marcas de "ya subido" guardadas en este navegador.
+  const marcaKey = (id, p) => `panel.subido.${id}.${p}`;
+  const marcado = (id, p) => localStorage.getItem(marcaKey(id, p)) === "1";
+
+  function renderShorts(c) {
+    const sh = c.shorts || { items: [] };
+    const items = (sh.items || []).slice();
+    const now = Date.now();
+    const hint = $("#shorts-hint");
+    if (!items.length) {
+      hint.textContent = "";
+      $("#next").hidden = true;
+      $("#shorts").innerHTML = `<div class="empty">Los Shorts aparecerán aquí cuando el clipper termine.</div>`;
+      return;
+    }
+    hint.textContent = `${items.length} Shorts del vídeo del ${fmtDia(D(sh.fecha_video + "T12:00:00"))}. Descárgalo, copia el texto y márcalo cuando lo subas.`;
+    items.sort(orden === "rank" ? (a, b) => a.rank - b.rank : (a, b) => D(a.hora) - D(b.hora));
+
+    const sig = items.slice().sort((a, b) => D(a.hora) - D(b.hora))
+      .find((s) => !(marcado(s.id, "yt") && marcado(s.id, "tt")) && D(s.hora) > now - 30 * 60 * 1000);
+    const nx = $("#next");
+    if (sig) {
+      nx.hidden = false;
+      const falta = (D(sig.hora) - now) / 1000;
+      nx.innerHTML = `
+        <span class="ic">${ico("bell")}</span>
+        <div class="t"><b>Siguiente: ${esc(sig.titulo)}</b><span>${fmtDia(D(sig.hora))} a las ${fmtHora(D(sig.hora))} · Short n.º ${sig.rank}</span></div>
+        <div class="cd" data-cd="${esc(sig.hora)}">${falta > 0 ? fmtDur(falta) : "¡Ahora!"}</div>`;
+    } else nx.hidden = true;
+
+    $("#shorts").innerHTML = items.map((s) => {
+      const hora = D(s.hora);
+      const yt = marcado(s.id, "yt"), tt = marcado(s.id, "tt");
+      const past = hora < now;
+      const media = s.url
+        ? `<video preload="none" playsinline ${s.miniatura ? `poster="${esc(s.miniatura)}"` : ""} src="${esc(s.url)}"></video>
+           <button class="play" aria-label="Ver Short"><span><svg viewBox="0 0 24 24">${P.play}</svg></span></button>`
+        : `<div class="ph">${ico("film")}</div>`;
+      const texto = [s.descripcion, (s.hashtags || []).join(" ")].filter(Boolean).join("\n\n");
+      return `
+        <article class="short ${yt && tt ? "done" : ""} ${past ? "past" : ""}" data-id="${esc(s.id)}">
+          <div class="media">
+            ${media}
+            <div class="tags">
+              <span class="chip ${s.rank === 1 ? "gold" : ""}">${ico("trophy")}${s.rank === 1 ? "El mejor" : `n.º ${s.rank}`}</span>
+              <span class="chip time">${ico("clock")}${fmtHora(hora)} · ${fmtDia(hora)}</span>
+            </div>
+            ${s.duracion_s ? `<span class="chip dur">${fmtMMSS(s.duracion_s)}</span>` : ""}
+          </div>
+          <div class="body">
+            <div class="title">${esc(s.titulo)}</div>
+            ${typeof s.puntuacion === "number" ? `<div class="score"><span>Gancho</span><span class="meter"><i style="width:${Math.min(100, s.puntuacion * 10)}%"></i></span><b>${s.puntuacion.toFixed(1)}</b></div>` : ""}
+            ${s.descripcion ? `<div class="desc">${esc(s.descripcion)}</div>` : ""}
+            ${(s.hashtags || []).length ? `<div class="hash">${esc(s.hashtags.join(" "))}</div>` : ""}
+            <div class="row">
+              ${s.url ? `<a class="btn primary sm" href="${esc(s.url)}" download="${esc(s.archivo || s.id + ".mp4")}">${ico("download")}Descargar${s.peso_mb ? ` · ${Math.round(s.peso_mb)} MB` : ""}</a>` : ""}
+              <button class="btn sm" data-copy="${esc(s.titulo)}">${ico("copy")}Título</button>
+              <button class="btn sm" data-copy="${esc(texto)}">${ico("copy")}Texto</button>
+            </div>
+            <div class="plat">
+              <button class="btn sm" data-mark="yt" aria-pressed="${yt}">${ico("youtube")}${yt ? "Subido" : "YouTube"}</button>
+              <button class="btn sm" data-mark="tt" aria-pressed="${tt}">${ico("tiktok")}${tt ? "Subido" : "TikTok"}</button>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  function renderHistory(c) {
+    const h = c.historial || [];
+    if (!h.length) { $("#history").innerHTML = `<div class="empty" style="border:0">Aún no hay vídeos anteriores.</div>`; return; }
+    $("#history").innerHTML = h.map((x) => `
+      <div class="hrow">
+        <span class="d">${fmtDia(D(x.fecha + "T12:00:00"))}</span>
+        <span class="tt" title="${esc(x.titulo)}">${esc(x.titulo)}</span>
+        <span class="m">${x.duracion_s ? fmtMMSS(x.duracion_s) : ""}${x.shorts ? ` · ${x.shorts} Shorts` : ""}</span>
+        ${x.url ? `<a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener">${ico("external")}</a>` : `<span class="pill ${esc(x.estado || "hecho")}">${x.estado === "error" ? "Error" : "Hecho"}</span>`}
+      </div>`).join("");
+  }
+
+  // ---------- Interacción ----------
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 1800);
+  }
+
+  document.addEventListener("click", async (e) => {
+    const tab = e.target.closest("[data-canal]");
+    if (tab) { canalId = tab.dataset.canal; localStorage.setItem("panel.canal", canalId); render(); return; }
+
+    const seg = e.target.closest("[data-orden]");
+    if (seg) {
+      orden = seg.dataset.orden;
+      document.querySelectorAll("[data-orden]").forEach((b) => b.classList.toggle("on", b === seg));
+      render(); return;
+    }
+
+    const cp = e.target.closest("[data-copy]");
+    if (cp) {
+      try { await navigator.clipboard.writeText(cp.dataset.copy); toast("Copiado"); }
+      catch { const ta = document.createElement("textarea"); ta.value = cp.dataset.copy; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Copiado"); }
+      return;
+    }
+
+    const mk = e.target.closest("[data-mark]");
+    if (mk) {
+      const id = mk.closest(".short").dataset.id, p = mk.dataset.mark, k = marcaKey(id, p);
+      if (marcado(id, p)) localStorage.removeItem(k); else localStorage.setItem(k, "1");
+      toast(marcado(id, p) ? `Marcado como subido a ${p === "yt" ? "YouTube" : "TikTok"}` : "Marca quitada");
+      render(); return;
+    }
+
+    const play = e.target.closest(".play");
+    if (play) {
+      const v = play.parentElement.querySelector("video");
+      play.remove(); v.controls = true; v.play().catch(() => {});
+    }
+  });
+
+  // Cuenta atrás y tiempos en vivo sin volver a pedir datos.
+  setInterval(() => {
+    const cd = document.querySelector("[data-cd]");
+    if (cd) { const f = (D(cd.dataset.cd) - Date.now()) / 1000; cd.textContent = f > 0 ? fmtDur(f) : "¡Ahora!"; }
+  }, 1000);
+  setInterval(() => { if (data && !document.querySelector("video:not([preload='none'])")) { const c = canal(); if (c) { renderHero(c); renderAgents(c); renderSync(); } } }, 15000);
+
+  async function ciclo() {
+    await cargar();
+    render();
+    const trabajando = ((data && data.canales) || []).some((c) => c.ejecucion && c.ejecucion.estado === "en_curso");
+    clearTimeout(timer);
+    timer = setTimeout(ciclo, (DEMO ? 15 : trabajando ? CFG.refresco_trabajando_s : CFG.refresco_reposo_s) * 1000);
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) ciclo(); });
+  ciclo();
+
+  // ---------- Datos de ejemplo ----------
+  function demo() {
+    const now = Date.now(), min = 60e3;
+    const t = (m) => new Date(now + m * min).toISOString();
+    const hoy = diaKey(new Date());
+    const ag = (id, nombre, estado, est, ini, fin, detalle, extra = {}) => ({ id, nombre, rol: ROLES[id], estado, estimado_s: est, inicio: ini, fin, detalle, ...extra });
+    const madrid = (dia, hhmm) => {
+      // hora de Madrid -> ISO (aprox. invierno UTC+1)
+      return new Date(`${dia}T${hhmm}:00+01:00`).toISOString();
+    };
+    const manana = diaKey(new Date(now + 86400e3));
+    const shorts = [
+      { rank: 1, hora: madrid(hoy, "19:30"), titulo: "¿Cuánto sube tu pensión en 2027?", puntuacion: 9.1, duracion_s: 27, descripcion: "¿Te llega para vivir con la subida?", hashtags: ["#pensiones", "#jubilacion", "#finanzaspersonales"] },
+      { rank: 3, hora: madrid(hoy, "22:00"), titulo: "La paguilla de enero: ¿la cobrarás?", puntuacion: 8.2, duracion_s: 24, descripcion: "¿Sabías que depende del IPC de noviembre?", hashtags: ["#paguilla", "#pensiones", "#IPC"] },
+      { rank: 5, hora: madrid(manana, "08:30"), titulo: "Mínimas: hasta un 14,2 % más", puntuacion: 7.6, duracion_s: 31, descripcion: "¿Conoces a alguien que cobre la mínima?", hashtags: ["#pensionminima", "#pensiones"] },
+      { rank: 2, hora: madrid(manana, "11:30"), titulo: "3 errores que te bajan la pensión", puntuacion: 8.8, duracion_s: 33, descripcion: "¿Cuál de los 3 no sabías?", hashtags: ["#jubilacion", "#top3", "#pensiones"] },
+      { rank: 4, hora: madrid(manana, "14:30"), titulo: "Viudedad 2027: lo que cambia", puntuacion: 7.9, duracion_s: 26, descripcion: "¿Te afecta este cambio?", hashtags: ["#viudedad", "#pensiones"] },
+      { rank: 6, hora: madrid(manana, "17:00"), titulo: "Pensión no contributiva: cifra final", puntuacion: 7.2, duracion_s: 22, descripcion: "¿Cuánto crees que es?", hashtags: ["#pensiones", "#ayudas"] }
+    ].map((s, i) => ({ ...s, id: `${hoy}-${String(i + 1).padStart(2, "0")}`, url: null, peso_mb: 18 + i * 1.3 }));
+
+    return {
+      version: 1,
+      actualizado: new Date(now - 20e3).toISOString(),
+      pc: { en_linea: true, bateria: 92, enchufado: true },
+      canales: [
+        {
+          id: "economia-personal", nombre: "Euros Claros", color: "#22c55e", activo: true,
+          ejecucion: {
+            fecha_video: hoy, tema: "Pensiones 2027: cuánto suben", estado: "en_curso", inicio: t(-74),
+            agentes: [
+              ag("tendencias", "Tendencias", "hecho", 240, t(-74), t(-70), "Elegido: subida de pensiones 2027 (puntuación 8,7)"),
+              ag("investigador", "Investigador", "hecho", 420, t(-70), t(-63), "14 fuentes: BOE, Seguridad Social, INE"),
+              ag("guionista", "Guionista", "hecho", 600, t(-63), t(-52), "Guion de 1.640 palabras en 10 capítulos"),
+              ag("revisor", "Revisor", "hecho", 300, t(-52), t(-47), "3 correcciones aplicadas"),
+              ag("verificador", "Verificador", "hecho", 420, t(-47), t(-40), "23 de 23 cifras confirmadas en su fuente"),
+              ag("locutor", "Locutor", "hecho", 240, t(-40), t(-36), "Voz de Álvaro, 11:02"),
+              ag("musical", "Música", "hecho", 180, t(-36), t(-33), "2 pistas CC0, ducking aplicado"),
+              ag("imagenes", "Imágenes", "hecho", 900, t(-33), t(-18), "52 clips revisados con visión"),
+              ag("montador", "Montador", "en_curso", 1500, t(-18), null, "Renderizando capítulo 7 de 10"),
+              ag("miniaturas", "Miniaturas", "pendiente", 240),
+              ag("seo", "SEO", "pendiente", 120),
+              ag("clipper", "Clipper", "pendiente", 1200),
+              ag("calidad", "Calidad", "pendiente", 300),
+              ag("publicador", "Publicador", "pendiente", 600)
+            ]
+          },
+          video: { titulo: "Pensiones 2027: subida del 3,5 % y mínimas de hasta el 14,2 %", duracion_s: 662, publicacion: madrid(hoy, "19:00"), visibilidad: "privado", url: "https://studio.youtube.com/" },
+          shorts: { fecha_video: hoy, items: shorts },
+          historial: [
+            { fecha: diaKey(new Date(now - 86400e3)), titulo: "Euríbor al 3,3 %: cuánto sube tu hipoteca variable en diciembre", duracion_s: 602, shorts: 11, estado: "hecho", url: "https://studio.youtube.com/" }
+          ]
+        },
+        { id: "curiosidades", nombre: "Curiosidades", color: "#a855f7", activo: false, ejecucion: { estado: "inactivo", agentes: [] }, shorts: { items: [] }, historial: [] }
+      ]
+    };
+  }
+})();
