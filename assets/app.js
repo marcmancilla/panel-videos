@@ -485,15 +485,31 @@
             ${s.video ? `<span class="chip" style="margin-bottom:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(s.video)}">${esc(s.video)}</span>` : ""}
             <div class="title">${esc(s.titulo)}</div>
             ${typeof s.puntuacion === "number" ? `<div class="score"><span>Gancho</span><span class="meter"><i style="width:${Math.min(100, s.puntuacion * 10)}%"></i></span><b>${s.puntuacion.toFixed(1)}</b></div>` : ""}
-            ${s.descripcion ? `<div class="desc">${esc(s.descripcion)}</div>` : ""}
-            ${(s.hashtags || []).length ? `<div class="hash">${esc(s.hashtags.join(" "))}</div>` : ""}
-            ${s.comentario_fijado ? `<div class="desc" title="Publícalo y fíjalo nada más subir">📌 ${esc(s.comentario_fijado)}</div>` : ""}
+            ${s.youtube || s.tiktok ? "" : (s.descripcion ? `<div class="desc">${esc(s.descripcion)}</div>` : "")}
+            ${s.youtube || s.tiktok ? "" : ((s.hashtags || []).length ? `<div class="hash">${esc(s.hashtags.join(" "))}</div>` : "")}
+            ${s.youtube || s.tiktok ? "" : (s.comentario_fijado ? `<div class="desc" title="Publícalo y fíjalo nada más subir">📌 ${esc(s.comentario_fijado)}</div>` : "")}
             <div class="row">
               ${s.url ? `<a class="btn primary sm" href="${esc(s.url)}" download="${esc(s.archivo || s.id + ".mp4")}">${ico("download")}Descargar${s.peso_mb ? ` · ${Math.round(s.peso_mb)} MB` : ""}</a>` : ""}
-              <button class="btn sm" data-copy="${esc(s.titulo)}">${ico("copy")}Título</button>
+              ${s.youtube || s.tiktok ? "" : `<button class="btn sm" data-copy="${esc(s.titulo)}">${ico("copy")}Título</button>
               <button class="btn sm" data-copy="${esc(texto)}">${ico("copy")}Texto</button>
-              ${s.comentario_fijado ? `<button class="btn sm" data-copy="${esc(s.comentario_fijado)}" title="${esc(s.comentario_fijado)}">${ico("copy")}Comentario fijado</button>` : ""}
+              ${s.comentario_fijado ? `<button class="btn sm" data-copy="${esc(s.comentario_fijado)}" title="${esc(s.comentario_fijado)}">${ico("copy")}Comentario fijado</button>` : ""}`}
             </div>
+            ${s.youtube || s.tiktok ? `
+            <div class="plataformas">
+              ${s.youtube ? `<div class="pf"><div class="pf-cab">${ico("youtube")}YouTube</div>
+                <div class="pf-txt" title="Título">${esc(s.youtube.titulo)}</div>
+                <div class="pf-bt">
+                  <button class="btn sm" data-copy="${esc(s.youtube.titulo)}">${ico("copy")}Título</button>
+                  <button class="btn sm" data-copy="${esc(s.youtube.descripcion)}">${ico("copy")}Descripción</button>
+                  ${s.youtube.comentario_fijado ? `<button class="btn sm" data-copy="${esc(s.youtube.comentario_fijado)}">${ico("copy")}Comentario</button>` : ""}
+                </div></div>` : ""}
+              ${s.tiktok ? `<div class="pf"><div class="pf-cab">${ico("tiktok")}TikTok</div>
+                <div class="pf-txt" title="Texto">${esc(s.tiktok.texto)}</div>
+                <div class="pf-bt">
+                  <button class="btn sm" data-copy="${esc(s.tiktok.texto)}">${ico("copy")}Texto</button>
+                  ${s.tiktok.comentario_fijado ? `<button class="btn sm" data-copy="${esc(s.tiktok.comentario_fijado)}">${ico("copy")}Comentario</button>` : ""}
+                </div></div>` : ""}
+            </div>` : ""}
             <div class="plat">
               <button class="btn sm" data-mark="yt" aria-pressed="${yt}">${ico("youtube")}${yt ? "Subido" : "YouTube"}</button>
               <button class="btn sm" data-mark="tt" aria-pressed="${tt}">${ico("tiktok")}${tt ? "Subido" : "TikTok"}</button>
@@ -598,7 +614,11 @@
       { rank: 2, hora: madrid(manana, "11:30"), titulo: "3 errores que te bajan la pensión", puntuacion: 8.8, duracion_s: 33, descripcion: "¿Cuál de los 3 no sabías?", hashtags: ["#jubilacion", "#top3", "#pensiones"] },
       { rank: 4, hora: madrid(manana, "14:30"), titulo: "Viudedad 2027: lo que cambia", puntuacion: 7.9, duracion_s: 26, descripcion: "¿Te afecta este cambio?", hashtags: ["#viudedad", "#pensiones"] },
       { rank: 6, hora: madrid(manana, "17:00"), titulo: "Pensión no contributiva: cifra final", puntuacion: 7.2, duracion_s: 22, descripcion: "¿Cuánto crees que es?", hashtags: ["#pensiones", "#ayudas"] }
-    ].map((s, i) => ({ ...s, id: `${hoy}-${String(i + 1).padStart(2, "0")}`, url: null, peso_mb: 18 + i * 1.3 }));
+    ].map((s, i) => ({ ...s, id: `${hoy}-${String(i + 1).padStart(2, "0")}`, url: null, peso_mb: 18 + i * 1.3,
+      youtube: { titulo: s.titulo, descripcion: `${s.descripcion}
+
+#shorts ${s.hashtags.slice(0, 3).join(" ")}`, comentario_fijado: "¿Lo sabías? Responde SÍ o NO 👇" },
+      tiktok: { texto: `${s.descripcion} ${s.hashtags.join(" ")}`, comentario_fijado: "¿Lo sabías? Responde SÍ o NO 👇" } }));
 
     return {
       version: 1,
