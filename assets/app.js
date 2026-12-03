@@ -245,13 +245,14 @@
     const R = radio(), n = Math.max(1, ags.length);
     const an = $("#anillo");
     an.style.setProperty("--R", `${R}px`);
-    an.style.setProperty("--incl", `${INCL}deg`);
-    an.style.setProperty("--s", Math.max(0.58, Math.min(1, R / 250)).toFixed(2));  // monigotes a escala del anillo
+    an.style.setProperty("--incl", `${innerWidth < 600 ? 48 : INCL}deg`);  // en móvil, anillo menos inclinado (más alto)
+    escalaBase = Math.max(0.78, Math.min(1, R / 250));  // monigotes a escala del anillo (y >= 44 px al tocar)
     if (!ags.length) {
       $("#monigotes").innerHTML = "";
+      $("#figuras").innerHTML = "";
       $("#caminos").innerHTML = "";
       $("#centro").innerHTML = `<div class="centro-txt">Sin agentes todavía</div>`;
-      $("#testigo").hidden = true;
+      $("#testigo").hidden = true; $("#testigo-luz").hidden = true;
       return;
     }
     // caminos: un arco de puntos entre cada agente y el siguiente (el sentido del proceso)
@@ -270,22 +271,26 @@
       return `<path class="camino ${cls}" d="${arc(i)}"/>`;
     }).join("");
 
-    // monigotes (se reutilizan los nodos para que las animaciones no se reinicien)
-    const cont = $("#monigotes");
-    if (cont.children.length !== ags.length) cont.innerHTML = ags.map(() => `<button class="mono"></button>`).join("");
+    // anclas en el plano del anillo (el navegador calcula la perspectiva) y monigotes en plano
+    // encima, colocados en el punto de su ancla: siempre de pie y con sus proporciones.
+    const cont = $("#monigotes"), figs = $("#figuras");
+    if (cont.children.length !== ags.length) {
+      cont.innerHTML = ags.map(() => `<span class="ancla"></span>`).join("");
+      figs.innerHTML = ags.map(() => `<button class="mono"></button>`).join("");
+    }
     ags.forEach((a, i) => {
-      const el = cont.children[i];
+      const anc = cont.children[i], el = figs.children[i];
       const ang = angulo(i, n) * Math.PI / 180;
       const st = claseEstado(a);
       const p = a.estado === "en_curso" ? Math.round((a._p || 0) * 100) : null;
+      anc.style.left = `${R + 40 + R * Math.cos(ang)}px`;
+      anc.style.top = `${R + 40 + R * Math.sin(ang)}px`;
+      anc.innerHTML = p !== null ? `<span class="suelo" style="--p:${p}"></span>` : "";
       el.className = `mono ${st}`;
       el.dataset.agente = a.id;
       el.setAttribute("aria-label", `${a.nombre || a.id}: ${ETIQ[a.estado] || a.estado}`);
-      el.style.left = `${R + 40 + R * Math.cos(ang)}px`;
-      el.style.top = `${R + 40 + R * Math.sin(ang)}px`;
       const badge = { hecho: "check", aviso: "alert", error: "x", lento: "alert" }[st];
       el.innerHTML = `
-        ${p !== null ? `<span class="suelo" style="--p:${p}"></span>` : ""}
         <span class="figura">
           <svg class="cuerpo" viewBox="0 0 60 84" aria-hidden="true">
             <ellipse class="sombra" cx="30" cy="80" rx="18" ry="4"/>
@@ -302,16 +307,20 @@
     });
 
     // analista (aparte, en el centro, si viene en los datos)
-    $("#centro").innerHTML = analista
-      ? `<button class="mono centro ${claseEstado(analista)}" data-agente="analista" aria-label="Analista">
-           <span class="figura"><span class="emblema grande">${ico("analista")}</span></span><span class="nombre">Analista</span></button>`
-      : "";
+    $("#centro").innerHTML = analista ? `<span class="ancla centro-ancla"></span>` : "";
+    let mc = figs.querySelector(".mono.centro");
+    if (analista && !mc) { figs.insertAdjacentHTML("beforeend", `<button class="mono centro" data-agente="analista" aria-label="Analista"></button>`); mc = figs.querySelector(".mono.centro"); }
+    if (!analista && mc) mc.remove();
+    if (analista) {
+      mc.className = `mono centro ${claseEstado(analista)}`;
+      mc.innerHTML = `<span class="figura"><span class="emblema grande">${ico("analista")}</span></span><span class="nombre">Analista</span>`;
+    }
 
     // el testigo: va del que terminó al que trabaja y se queda brillando en él
     const cur = ags.findIndex((a) => a.estado === "en_curso");
     const t = $("#testigo");
-    if (cur < 0) { t.hidden = true; testigoAng = null; testigoDestino = null; return; }
-    t.hidden = false;
+    if (cur < 0) { t.hidden = true; $("#testigo-luz").hidden = true; testigoAng = null; testigoDestino = null; return; }
+    t.hidden = false; $("#testigo-luz").hidden = false;
     const dest = angulo(cur, n);
     if (testigoAng === null) testigoAng = cur > 0 && !reducido.matches ? angulo(cur - 1, n) : dest;
     testigoDestino = dest;
@@ -326,7 +335,31 @@
     const R = radio(), a = testigoAng * Math.PI / 180;
     t.style.left = `${R + 40 + R * Math.cos(a)}px`;
     t.style.top = `${R + 40 + R * Math.sin(a)}px`;
-    t.classList.toggle("llego", testigoAng === testigoDestino);
+    $("#testigo-luz").classList.toggle("llego", testigoAng === testigoDestino);
+  }
+
+  // coloca cada monigote (en plano) sobre su ancla del anillo 3D, más grande cuanto más cerca
+  let escalaBase = 1;
+  function colocar() {
+    const esc_ = $("#escena").getBoundingClientRect();
+    const anclas = [...document.querySelectorAll("#monigotes .ancla, #centro .ancla")];
+    const figs = [...document.querySelectorAll("#figuras .mono")];
+    if (!anclas.length) return;
+    const pts = anclas.map((x) => { const r = x.getBoundingClientRect(); return [r.left + r.width / 2 - esc_.left, r.top + r.height / 2 - esc_.top]; });
+    const ys = pts.map((p) => p[1]), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    figs.forEach((f, i) => {
+      const p = pts[i]; if (!p) return;
+      const k = y1 > y0 ? (p[1] - y0) / (y1 - y0) : 1;
+      const s = escalaBase * (0.82 + 0.3 * k);
+      f.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) scale(${s.toFixed(3)})`;
+      f.style.zIndex = String(Math.round(p[1]));
+    });
+    const t = $("#testigo"), luz = $("#testigo-luz");
+    if (!t.hidden) {
+      const r = t.getBoundingClientRect();
+      luz.style.transform = `translate(${(r.left - esc_.left).toFixed(1)}px, ${(r.top - esc_.top).toFixed(1)}px)`;
+      luz.style.zIndex = String(Math.round(r.top - esc_.top) + 1);
+    }
   }
 
   // giro suave del anillo; se para al tocar y se puede girar arrastrando
@@ -334,6 +367,7 @@
     if (autoGiro && !reducido.matches && Date.now() > pausaHasta && vista === "agentes" && !fichaId) rot += 0.06;
     $("#anillo").style.setProperty("--rot", `${rot}deg`);
     posTestigo();
+    colocar();
     requestAnimationFrame(bucle);
   }
   (function arrastre() {
