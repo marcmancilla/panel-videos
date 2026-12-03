@@ -72,11 +72,13 @@ main { padding-top: 6px; }
 @keyframes fluir { to { stroke-dashoffset: -20; } }
 
 /* Monigotes: de pie y mirando a la cámara aunque gire el anillo */
+/* anclas: puntos del anillo (en 3D); los monigotes van en plano encima (#figuras) */
+.ancla { position: absolute; width: 2px; height: 2px; margin: -1px 0 0 -1px; }
+#figuras { position: absolute; left: 0; top: 0; width: 0; height: 0; }
 .mono {
-  position: absolute; width: 64px; height: 96px; margin-left: -32px; margin-top: -92px;
+  position: absolute; left: 0; top: 0; width: 64px; height: 102px; margin-left: -32px; margin-top: -92px;
   border: 0; padding: 0; background: none; cursor: pointer;
-  transform-origin: 50% 92px; transform-style: preserve-3d;
-  transform: rotateZ(calc(-1 * var(--rot))) rotateX(calc(-1 * var(--incl))) scale(var(--s, 1));
+  transform-origin: 32px 92px; will-change: transform;
   -webkit-tap-highlight-color: transparent;
 }
 .mono:focus-visible { outline: 2px solid var(--run); outline-offset: 2px; border-radius: 12px; }
@@ -128,25 +130,22 @@ main { padding-top: 6px; }
 @keyframes aura { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
 /* anillo de progreso en el suelo, bajo el que trabaja */
 .suelo {
-  position: absolute; left: 50%; top: 92px; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
-  transform: rotateX(var(--incl));
+  position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
   background: conic-gradient(var(--run) calc(var(--p) * 1%), rgba(255,255,255,.1) 0);
   -webkit-mask: radial-gradient(circle, transparent 25px, #000 26px); mask: radial-gradient(circle, transparent 25px, #000 26px);
   filter: drop-shadow(0 0 6px rgba(56,189,248,.7));
 }
-.mono.centro { margin-top: -60px; height: 80px; transform-origin: 50% 60px; }
+.mono.centro { margin-top: -60px; height: 80px; transform-origin: 32px 60px; }
 .mono.centro .figura { height: 56px; }
 .mono.centro .emblema.grande { top: 8px; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; background: rgba(250,204,21,.18); color: var(--gold); }
 .mono.centro .emblema.grande .i { width: 24px; height: 24px; }
 .mono.centro .nombre { top: 58px; }
-#centro .mono { left: calc(var(--R) + 40px); top: calc(var(--R) + 40px); }
+#centro .ancla { left: calc(var(--R) + 40px); top: calc(var(--R) + 40px); }
 .centro-txt { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotateZ(calc(-1 * var(--rot))); color: var(--mute); font-size: 13px; }
 
 /* El testigo: una esfera de luz que pasa el mando de un agente al siguiente */
-.testigo {
-  position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; pointer-events: none;
-  transform: rotateZ(calc(-1 * var(--rot))) rotateX(calc(-1 * var(--incl))) translateZ(14px);
-}
+.testigo-ancla { position: absolute; width: 2px; height: 2px; margin: -1px 0 0 -1px; }
+.testigo { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -18px 0 0 -11px; pointer-events: none; }
 .testigo i {
   display: block; width: 100%; height: 100%; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #fff, #7dd3fc 35%, #0284c7 70%);
