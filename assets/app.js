@@ -489,7 +489,11 @@
             ${s.youtube || s.tiktok ? "" : ((s.hashtags || []).length ? `<div class="hash">${esc(s.hashtags.join(" "))}</div>` : "")}
             ${s.youtube || s.tiktok ? "" : (s.comentario_fijado ? `<div class="desc" title="Publícalo y fíjalo nada más subir">📌 ${esc(s.comentario_fijado)}</div>` : "")}
             <div class="row">
-              ${s.url ? `<a class="btn primary sm" href="${esc(s.url)}" download="${esc(s.archivo || s.id + ".mp4")}">${ico("download")}Descargar${s.peso_mb ? ` · ${Math.round(s.peso_mb)} MB` : ""}</a>` : ""}
+              ${s.url
+                // enlace directo al archivo de la Release, en una pestaña nueva: en el móvil (y con el panel
+                // añadido a la pantalla de inicio) un enlace a otro dominio en la misma ventana no hace nada
+                ? `<a class="btn primary sm" href="${esc(encodeURI(decodeURI(s.url)))}" target="_blank" rel="noopener" download="${esc(s.archivo || s.id + ".mp4")}">${ico("download")}Descargar${s.peso_mb ? ` · ${Math.round(s.peso_mb)} MB` : ""}</a>`
+                : `<span class="btn sm" aria-disabled="true" title="Se está subiendo; el panel lo reintenta solo">${ico("clock")}Preparando descarga…</span>`}
               ${s.youtube || s.tiktok ? "" : `<button class="btn sm" data-copy="${esc(s.titulo)}">${ico("copy")}Título</button>
               <button class="btn sm" data-copy="${esc(texto)}">${ico("copy")}Texto</button>
               ${s.comentario_fijado ? `<button class="btn sm" data-copy="${esc(s.comentario_fijado)}" title="${esc(s.comentario_fijado)}">${ico("copy")}Comentario fijado</button>` : ""}`}
@@ -591,7 +595,8 @@
     render();
     const trabajando = ((data && data.canales) || []).some((c) => c.ejecucion && c.ejecucion.estado === "en_curso");
     clearTimeout(timer);
-    timer = setTimeout(ciclo, (DEMO ? 15 : !ok ? 30 : trabajando ? CFG.refresco_trabajando_s : CFG.refresco_reposo_s) * 1000);
+    const sinUrl = ((data && data.canales) || []).some((c) => ((c.shorts && c.shorts.items) || []).some((s) => !s.url));
+    timer = setTimeout(ciclo, (DEMO ? 15 : !ok || sinUrl ? 30 : trabajando ? CFG.refresco_trabajando_s : CFG.refresco_reposo_s) * 1000);
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) ciclo(); });
   ciclo();
