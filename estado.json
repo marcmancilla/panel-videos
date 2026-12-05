@@ -1,0 +1,526 @@
+{
+ "version": 1,
+ "actualizado": "2026-12-05T16:14:57+01:00",
+ "pc": {
+  "en_linea": true,
+  "bateria": 100,
+  "enchufado": true
+ },
+ "canales": [
+  {
+   "id": "economia-personal",
+   "nombre": "Euros Claros",
+   "color": "#FFFFFF",
+   "activo": true,
+   "ejecucion": {
+    "fecha_video": "2026-12-05",
+    "tema": "Las 5 comunidades con el ITP más bajo para jóvenes que compran su primera vivienda en 2027: Madrid, Comunidad Valenciana, Andalucía, Castilla y León y más",
+    "estado": "hecho",
+    "inicio": "2026-12-05T10:58:26+01:00",
+    "fin": "2026-12-05T13:58:35+01:00",
+    "eta_fin": null,
+    "mensaje": null,
+    "agentes": [
+     {
+      "id": "tendencias",
+      "nombre": "Tendencias",
+      "rol": "Busca temas en auge",
+      "estado": "hecho",
+      "detalle": "Leyendo tendencias y noticias",
+      "inicio": "2026-12-04T17:48:23+01:00",
+      "fin": "2026-12-05T10:58:30+01:00",
+      "estimado_s": 64,
+      "progreso": null
+     },
+     {
+      "id": "editor",
+      "nombre": "Editor",
+      "rol": "Elige el tema del día",
+      "estado": "hecho",
+      "detalle": "Eligiendo el tema",
+      "inicio": "2026-12-04T17:49:56+01:00",
+      "fin": "2026-12-05T10:58:33+01:00",
+      "estimado_s": 9,
+      "progreso": null
+     },
+     {
+      "id": "investigador",
+      "nombre": "Investigador",
+      "rol": "Reúne datos y fuentes",
+      "estado": "hecho",
+      "detalle": "Buscando datos y fuentes",
+      "inicio": "2026-12-04T17:50:16+01:00",
+      "fin": "2026-12-05T10:58:36+01:00",
+      "estimado_s": 124,
+      "progreso": null
+     },
+     {
+      "id": "guionista",
+      "nombre": "Guionista",
+      "rol": "Escribe el guion",
+      "estado": "hecho",
+      "detalle": "Escribiendo el guion",
+      "inicio": "2026-12-05T10:58:39+01:00",
+      "fin": "2026-12-05T11:04:03+01:00",
+      "estimado_s": 247,
+      "progreso": null
+     },
+     {
+      "id": "revisor",
+      "nombre": "Revisor",
+      "rol": "Revisa el guion",
+      "estado": "hecho",
+      "detalle": "Revisando el guion",
+      "inicio": "2026-12-05T11:04:08+01:00",
+      "fin": "2026-12-05T11:12:11+01:00",
+      "estimado_s": 563,
+      "progreso": null
+     },
+     {
+      "id": "verificador",
+      "nombre": "Verificador",
+      "rol": "Comprueba cada dato",
+      "estado": "aviso",
+      "detalle": "16 datos sin confirmar en fuente oficial",
+      "inicio": "2026-12-05T11:12:14+01:00",
+      "fin": "2026-12-05T11:34:37+01:00",
+      "estimado_s": 849,
+      "progreso": null
+     },
+     {
+      "id": "locutor",
+      "nombre": "Locutor",
+      "rol": "Pone la voz",
+      "estado": "hecho",
+      "detalle": "Grabando la voz",
+      "inicio": "2026-12-05T11:34:41+01:00",
+      "fin": "2026-12-05T11:54:35+01:00",
+      "estimado_s": 801,
+      "progreso": null
+     },
+     {
+      "id": "musical",
+      "nombre": "Músico",
+      "rol": "Elige la música",
+      "estado": "hecho",
+      "detalle": "Eligiendo la música",
+      "inicio": "2026-12-05T11:54:39+01:00",
+      "fin": "2026-12-05T11:58:56+01:00",
+      "estimado_s": 271,
+      "progreso": null
+     },
+     {
+      "id": "montador",
+      "nombre": "Montador",
+      "rol": "Monta el vídeo largo",
+      "estado": "hecho",
+      "detalle": "Buscando planos y renderizando el vídeo",
+      "inicio": "2026-12-05T11:58:59+01:00",
+      "fin": "2026-12-05T13:10:04+01:00",
+      "estimado_s": 5389,
+      "progreso": null
+     },
+     {
+      "id": "seo",
+      "nombre": "SEO",
+      "rol": "Título, descripción y etiquetas",
+      "estado": "hecho",
+      "detalle": "Título, descripción y etiquetas",
+      "inicio": "2026-12-05T13:10:08+01:00",
+      "fin": "2026-12-05T13:10:33+01:00",
+      "estimado_s": 31,
+      "progreso": null
+     },
+     {
+      "id": "miniaturas",
+      "nombre": "Miniaturas",
+      "rol": "Diseña la miniatura",
+      "estado": "hecho",
+      "detalle": "Diseñando miniaturas",
+      "inicio": "2026-12-05T13:10:36+01:00",
+      "fin": "2026-12-05T13:12:05+01:00",
+      "estimado_s": 83,
+      "progreso": null
+     },
+     {
+      "id": "clipper",
+      "nombre": "Clipper",
+      "rol": "Corta y monta los Shorts",
+      "estado": "hecho",
+      "detalle": "Montando y renderizando Short 11 de 11",
+      "inicio": "2026-12-05T13:12:08+01:00",
+      "fin": "2026-12-05T13:53:54+01:00",
+      "estimado_s": 2556,
+      "progreso": 0.909
+     },
+     {
+      "id": "calidad",
+      "nombre": "Calidad",
+      "rol": "Control de calidad",
+      "estado": "aviso",
+      "detalle": "shorts/short_2.mp4: vision (Fotograma 1: el rótulo \"EL RANKING COMPLETO,\" se superpone con un segundo rótulo \"RANKING COMPLETO\" más pequeño, y los dos textos se",
+      "inicio": "2026-12-05T13:54:32+01:00",
+      "fin": "2026-12-05T13:58:32+01:00",
+      "estimado_s": 470,
+      "progreso": null
+     },
+     {
+      "id": "publicador",
+      "nombre": "Publicador",
+      "rol": "Sube a YouTube",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": null,
+      "fin": "2026-12-05T16:14:57+01:00",
+      "estimado_s": 863,
+      "progreso": null
+     }
+    ]
+   },
+   "video": {
+    "titulo": "ITP para jóvenes 2027: de 6.000 a 16.000 € según tu comunidad",
+    "duracion_s": 835,
+    "url": "https://studio.youtube.com/video/W3WZ5SpkQgo/edit",
+    "miniatura": null,
+    "publicacion": "2026-12-05T19:00:00+01:00",
+    "visibilidad": "programado"
+   },
+   "shorts": {
+    "fecha_video": "2026-12-05",
+    "items": [
+     {
+      "id": "2026-12-04-05",
+      "rank": 4,
+      "puntuacion": 7.5,
+      "hora": "2026-12-05T16:00:00+01:00",
+      "titulo": "Jóvenes propietarios: del 66 % al 32 % en 20 años",
+      "descripcion": "¿Qué es lo que más te frena a ti para comprar?",
+      "hashtags": [
+       "#vivienda",
+       "#primeravivienda",
+       "#jovenes",
+       "#alquiler"
+      ],
+      "comentario_fijado": "¿Cómo lo vivieron tus padres a tu edad comparado con ahora?",
+      "youtube": {
+       "titulo": "Jóvenes propietarios: del 66 % al 32 % en 20 años",
+       "descripcion": "¿Qué es lo que más te frena a ti para comprar?\n\n#shorts #vivienda #primeravivienda #jovenes",
+       "comentario_fijado": "¿Cómo lo vivieron tus padres a tu edad comparado con ahora?"
+      },
+      "tiktok": {
+       "texto": "¿Qué es lo que más te frena a ti para comprar? #vivienda #primeravivienda #jovenes #alquiler",
+       "comentario_fijado": "¿Cómo lo vivieron tus padres a tu edad comparado con ahora?"
+      },
+      "duracion_s": 37,
+      "archivo": "05_1600_short_03.mp4",
+      "peso_mb": 16.0,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-04/05_1600_short_03.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-04/05_1600_short_03.jpg",
+      "video": "¿Burbuja en 2026? Un piso cuesta 8…",
+      "fecha_video": "2026-12-04"
+     },
+     {
+      "id": "2026-12-04-06",
+      "rank": 6,
+      "puntuacion": 6.5,
+      "hora": "2026-12-05T18:00:00+01:00",
+      "titulo": "Los hogares deben lo mínimo desde 1999",
+      "descripcion": "¿Esperabas que las familias debieran tan poco?",
+      "hashtags": [
+       "#economia",
+       "#hipoteca",
+       "#deuda",
+       "#BancodeEspaña"
+      ],
+      "comentario_fijado": "¿Crees que en tu entorno la gente se endeuda menos que antes de la crisis?",
+      "youtube": {
+       "titulo": "Los hogares deben lo mínimo desde 1999",
+       "descripcion": "¿Esperabas que las familias debieran tan poco?\n\n#shorts #economia #hipoteca #deuda",
+       "comentario_fijado": "¿Crees que en tu entorno la gente se endeuda menos que antes de la crisis?"
+      },
+      "tiktok": {
+       "texto": "¿Esperabas que las familias debieran tan poco? #economia #hipoteca #deuda #BancodeEspaña",
+       "comentario_fijado": "¿Crees que en tu entorno la gente se endeuda menos que antes de la crisis?"
+      },
+      "duracion_s": 34,
+      "archivo": "06_1800_short_05.mp4",
+      "peso_mb": 14.2,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-04/06_1800_short_05.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-04/06_1800_short_05.jpg",
+      "video": "¿Burbuja en 2026? Un piso cuesta 8…",
+      "fecha_video": "2026-12-04"
+     },
+     {
+      "id": "2026-12-05-01",
+      "rank": 1,
+      "puntuacion": 7.4,
+      "hora": "2026-12-05T19:30:00+01:00",
+      "titulo": "Tu piso puede valer más para Hacienda que lo que pagas",
+      "descripcion": "¿Sabías que el ITP puede calcularse sobre otro valor?",
+      "hashtags": [
+       "#vivienda",
+       "#ITP",
+       "#catastro",
+       "#comprarcasa"
+      ],
+      "comentario_fijado": "¿El valor de referencia de tu piso salió por encima o por debajo del precio que pagaste?",
+      "youtube": {
+       "titulo": "Tu piso puede valer más para Hacienda que lo que pagas",
+       "descripcion": "¿Sabías que el ITP puede calcularse sobre otro valor?\n\n#shorts #vivienda #ITP #catastro",
+       "comentario_fijado": "¿El valor de referencia de tu piso salió por encima o por debajo del precio que pagaste?"
+      },
+      "tiktok": {
+       "texto": "¿Sabías que el ITP puede calcularse sobre otro valor? #vivienda #ITP #catastro #comprarcasa",
+       "comentario_fijado": "¿El valor de referencia de tu piso salió por encima o por debajo del precio que pagaste?"
+      },
+      "duracion_s": 32,
+      "archivo": "01_1930_short_00.mp4",
+      "peso_mb": 15.5,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/01_1930_short_00.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/01_1930_short_00.jpg",
+      "video": "ITP para jóvenes 2027: de 6.000 a…",
+      "fecha_video": "2026-12-05"
+     },
+     {
+      "id": "2026-12-05-02",
+      "rank": 3,
+      "puntuacion": 7.4,
+      "hora": "2026-12-05T22:00:00+01:00",
+      "titulo": "Ranking ITP joven: de 6.000 a 16.000 € por el mismo piso",
+      "descripcion": "¿Te ha sorprendido el orden del ranking?",
+      "hashtags": [
+       "#vivienda",
+       "#ITP",
+       "#primeravivienda",
+       "#comprarcasa"
+      ],
+      "comentario_fijado": "¿Qué comunidad echas de menos en este ranking?",
+      "youtube": {
+       "titulo": "Ranking ITP joven: de 6.000 a 16.000 € por el mismo piso",
+       "descripcion": "¿Te ha sorprendido el orden del ranking?\n\n#shorts #vivienda #ITP #primeravivienda",
+       "comentario_fijado": "¿Qué comunidad echas de menos en este ranking?"
+      },
+      "tiktok": {
+       "texto": "¿Te ha sorprendido el orden del ranking? #vivienda #ITP #primeravivienda #comprarcasa",
+       "comentario_fijado": "¿Qué comunidad echas de menos en este ranking?"
+      },
+      "duracion_s": 32,
+      "archivo": "02_2200_short_02.mp4",
+      "peso_mb": 15.1,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/02_2200_short_02.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/02_2200_short_02.jpg",
+      "video": "ITP para jóvenes 2027: de 6.000 a…",
+      "fecha_video": "2026-12-05"
+     },
+     {
+      "id": "2026-12-05-03",
+      "rank": 5,
+      "puntuacion": 6.9,
+      "hora": "2026-12-06T10:00:00+01:00",
+      "titulo": "Castilla y León: ITP del 4% para menores de 36 años",
+      "descripcion": "¿Comprarías antes de cumplir los 36 por esta diferencia?",
+      "hashtags": [
+       "#vivienda",
+       "#ITP",
+       "#CastillayLeon",
+       "#primeravivienda"
+      ],
+      "comentario_fijado": "¿Estás pensando en comprar en Castilla y León? ¿En qué zona?",
+      "youtube": {
+       "titulo": "Castilla y León: ITP del 4% para menores de 36 años",
+       "descripcion": "¿Comprarías antes de cumplir los 36 por esta diferencia?\n\n#shorts #vivienda #ITP #CastillayLeon",
+       "comentario_fijado": "¿Estás pensando en comprar en Castilla y León? ¿En qué zona?"
+      },
+      "tiktok": {
+       "texto": "¿Comprarías antes de cumplir los 36 por esta diferencia? #vivienda #ITP #CastillayLeon #primeravivienda",
+       "comentario_fijado": "¿Estás pensando en comprar en Castilla y León? ¿En qué zona?"
+      },
+      "duracion_s": 27,
+      "archivo": "03_1000_short_04.mp4",
+      "peso_mb": 12.7,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/03_1000_short_04.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/03_1000_short_04.jpg",
+      "video": "ITP para jóvenes 2027: de 6.000 a…",
+      "fecha_video": "2026-12-05"
+     },
+     {
+      "id": "2026-12-05-04",
+      "rank": 2,
+      "puntuacion": 7.4,
+      "hora": "2026-12-06T12:00:00+01:00",
+      "titulo": "ITP reducido: cuándo Hacienda te pide la diferencia",
+      "descripcion": "¿Sabías que mudarte pronto puede costarte la rebaja?",
+      "hashtags": [
+       "#vivienda",
+       "#ITP",
+       "#hacienda",
+       "#primeravivienda"
+      ],
+      "comentario_fijado": "¿Te has planteado mudarte o alquilar tu piso antes de los 3 años?",
+      "youtube": {
+       "titulo": "ITP reducido: cuándo Hacienda te pide la diferencia",
+       "descripcion": "¿Sabías que mudarte pronto puede costarte la rebaja?\n\n#shorts #vivienda #ITP #hacienda",
+       "comentario_fijado": "¿Te has planteado mudarte o alquilar tu piso antes de los 3 años?"
+      },
+      "tiktok": {
+       "texto": "¿Sabías que mudarte pronto puede costarte la rebaja? #vivienda #ITP #hacienda #primeravivienda",
+       "comentario_fijado": "¿Te has planteado mudarte o alquilar tu piso antes de los 3 años?"
+      },
+      "duracion_s": 36,
+      "archivo": "04_1200_short_01.mp4",
+      "peso_mb": 18.5,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/04_1200_short_01.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/04_1200_short_01.jpg",
+      "video": "ITP para jóvenes 2027: de 6.000 a…",
+      "fecha_video": "2026-12-05"
+     },
+     {
+      "id": "2026-12-05-05",
+      "rank": 4,
+      "puntuacion": 7.1,
+      "hora": "2026-12-06T16:00:00+01:00",
+      "titulo": "Mismo piso, 10.000 € más de impuestos según dónde firmas",
+      "descripcion": "¿En qué comunidad estás buscando piso?",
+      "hashtags": [
+       "#vivienda",
+       "#ITP",
+       "#primeravivienda",
+       "#comprarcasa"
+      ],
+      "comentario_fijado": "¿Cuánto pagaste tú de ITP al comprar, o cuánto calculas que vas a pagar?",
+      "youtube": {
+       "titulo": "Mismo piso, 10.000 € más de impuestos según dónde firmas",
+       "descripcion": "¿En qué comunidad estás buscando piso?\n\n#shorts #vivienda #ITP #primeravivienda",
+       "comentario_fijado": "¿Cuánto pagaste tú de ITP al comprar, o cuánto calculas que vas a pagar?"
+      },
+      "tiktok": {
+       "texto": "¿En qué comunidad estás buscando piso? #vivienda #ITP #primeravivienda #comprarcasa",
+       "comentario_fijado": "¿Cuánto pagaste tú de ITP al comprar, o cuánto calculas que vas a pagar?"
+      },
+      "duracion_s": 25,
+      "archivo": "05_1600_short_03.mp4",
+      "peso_mb": 14.4,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/05_1600_short_03.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/05_1600_short_03.jpg",
+      "video": "ITP para jóvenes 2027: de 6.000 a…",
+      "fecha_video": "2026-12-05"
+     },
+     {
+      "id": "2026-12-05-06",
+      "rank": 6,
+      "puntuacion": 6.8,
+      "hora": "2026-12-06T18:00:00+01:00",
+      "titulo": "Compras piso en pareja y solo uno es joven: qué pasa",
+      "descripcion": "¿Sabías que la rebaja puede aplicarse solo a una mitad?",
+      "hashtags": [
+       "#vivienda",
+       "#ITP",
+       "#comprarcasa",
+       "#primeravivienda"
+      ],
+      "comentario_fijado": "Si compráis en pareja con edades distintas, ¿cómo lo estáis planteando?",
+      "youtube": {
+       "titulo": "Compras piso en pareja y solo uno es joven: qué pasa",
+       "descripcion": "¿Sabías que la rebaja puede aplicarse solo a una mitad?\n\n#shorts #vivienda #ITP #comprarcasa",
+       "comentario_fijado": "Si compráis en pareja con edades distintas, ¿cómo lo estáis planteando?"
+      },
+      "tiktok": {
+       "texto": "¿Sabías que la rebaja puede aplicarse solo a una mitad? #vivienda #ITP #comprarcasa #primeravivienda",
+       "comentario_fijado": "Si compráis en pareja con edades distintas, ¿cómo lo estáis planteando?"
+      },
+      "duracion_s": 32,
+      "archivo": "06_1800_short_05.mp4",
+      "peso_mb": 14.3,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/06_1800_short_05.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-05/06_1800_short_05.jpg",
+      "video": "ITP para jóvenes 2027: de 6.000 a…",
+      "fecha_video": "2026-12-05"
+     }
+    ]
+   },
+   "historial": [
+    {
+     "fecha": "2026-12-04",
+     "titulo": "¿Burbuja en 2026? Un piso cuesta 8 años de renta (9,5 en 2007)",
+     "duracion_s": 713,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/Xvn921p8EbE/edit"
+    },
+    {
+     "fecha": "2026-12-03",
+     "titulo": "Aval ICO: no poner la entrada te cuesta 27.900 € más en intereses",
+     "duracion_s": 701,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/Jxsmn-Xn2hY/edit"
+    },
+    {
+     "fecha": "2026-12-02",
+     "titulo": "Pensiones 2027: subida del 3,5% y mínimas de hasta el 14,2%",
+     "duracion_s": 662,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/dJUihUvvZxA/edit"
+    },
+    {
+     "fecha": "2026-12-01",
+     "titulo": "Euríbor al 3,3%: cuánto sube tu hipoteca variable en diciembre",
+     "duracion_s": 603,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/qNohT00_htQ/edit"
+    }
+   ],
+   "analisis": {
+    "fecha": "2026-12-04",
+    "semanal": false,
+    "resumen": "Lo que funciona sigue siendo pensiones de 2027 con gancho contraintuitivo o de dolor: 'Calculada, no garantizada' tiene 1.155 vistas en YouTube y el primer comentario del canal, y 'Pensión mínima 2027' sigue creciendo en TikTok. Aval ICO todavía no despega: los 4 vídeos largos y la mayoría de sus shorts siguen con 0-7 vistas, aunque casi todos tienen menos de 48 horas. Los 3 shorts con más de 100 vistas son el primero de cada día, publicados entre las 08:37 y las 09:17. Es un indicio, no una regla, y se siguen publicando 4-6 shorts al día. Hay un short de Aval ICO clasificado como largo por error. En la competencia suben 'sueldo frente a vivienda', 'PP-Vox y vivienda o pensiones' y un ángulo nuevo de fondo de emergencia. El sistema propone limitar la frecuencia, producir pensiones y política del 29N, y no sacar más vídeos largos de Aval ICO hasta medir a 7 días.",
+    "top_piezas": [
+     {
+      "titulo": "Calculada, no garantizada #shorts #pensiones #pensiones2027 #economiapersonal",
+      "por_que": "Tiene 1.155 vistas y el único comentario de YouTube. Combina gancho contraintuitivo, tema de pensiones de 2027 y publicación a las 08:54 como primer short del día."
+     },
+     {
+      "titulo": "Pensión mínima 2027 (TikTok)",
+      "por_que": "Según la captura tiene 5.923 vistas (unas 20.000 según Marc, sin verificar), con 15 compartidos, 11 guardados, 18 seguidores y un 20,9 % de vídeos vistos enteros. Pregunta de dolor dirigida a un colectivo y cifra útil."
+     },
+     {
+      "titulo": "Sabes en que mes se revisa tu hipoteca? #shorts #hipoteca #economia",
+      "por_que": "Tiene 132 vistas en YouTube a pesar de su gancho de test. Probablemente se deba a que fue el primer short del día (09:17), no al gancho: en TikTok solo retuvo 5,3 s."
+     }
+    ],
+    "top_competencia": [
+     {
+      "titulo": "Fondo de emergencia: ¿cuántos días aguantas sin sueldo?",
+      "canal": "Finanzas con Clarita",
+      "veces_mediana": 14.3,
+      "por_que": "Pregunta en segunda persona que obliga al espectador a hacer la cuenta. Abre un ángulo de ahorro doméstico que aún no cubrimos."
+     },
+     {
+      "titulo": "Por qué ya nadie puede comprar casa en España (con números)",
+      "canal": "Nico y su dinero",
+      "veces_mediana": 8.7,
+      "por_que": "Sueldo frente a vivienda con promesa de cifras. Es el 4.º atípico de este ángulo, que aún no hemos producido."
+     },
+     {
+      "titulo": "¿Qué piso puedes comprar según tu TRABAJO? 💼",
+      "canal": "GoHipoteca",
+      "veces_mediana": 8.4,
+      "por_que": "Personaliza la vivienda según la profesión, en segunda persona y con una palabra en MAYÚSCULAS. Tiene 11.079 vistas."
+     }
+    ],
+    "cambios": [
+     "Corregir la clasificación de 'Aval ICO: la trampa de la edad (36 años)' de largo a short.",
+     "Aplicar ya el tope de 2 shorts al día en YouTube (08:30-09:15 y 18:00-20:00) y de 1 al día en TikTok durante el experimento.",
+     "Priorizar esta semana 2 shorts de 'qué cambia con PP-Vox en tu pensión o vivienda' y 1 vídeo largo de pensiones por colectivos, enlazado desde 'Calculada, no garantizada'.",
+     "No producir más vídeos largos de Aval ICO hasta medir los 2 existentes a 7 días.",
+     "Corregir la ortografía de los 5 títulos con faltas y registrar texto_miniatura en todos los vídeos largos.",
+     "Pedir a Marc capturas de TikTok Studio de los shorts posteriores a 'Pensión mínima 2027' para verificar la caída de distribución."
+    ],
+    "n_piezas": 21,
+    "comentarios": []
+   }
+  }
+ ]
+}
