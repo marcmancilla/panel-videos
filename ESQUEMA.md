@@ -5,7 +5,7 @@ El PC escribe este archivo en la rama `estado` del repositorio del panel. La web
 ## Cuándo se publica
 
 - Al empezar y al terminar cada agente.
-- Cada 2 minutos mientras hay una ejecución en marcha. No hace falta más a menudo: la web calcula los tiempos en vivo con `inicio` y `estimado_s`.
+- Cada 2 minutos mientras hay una ejecución en marcha y, en el canal de Shorts, en cuanto cambia un paso.
 - Al terminar la ejecución y al generar los Shorts.
 
 ## Estructura

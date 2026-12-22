@@ -10,7 +10,7 @@ window.PANEL_CONFIG = {
 
   // Cada cuántos segundos se consulta el estado.
   refresco_trabajando_s: 65, // mientras hay un vídeo en marcha (GitHub admite 60 consultas por hora)
-  refresco_reposo_s: 300,    // cuando no hay nada en marcha
+  refresco_reposo_s: 120,    // cuando no hay nada en marcha
 
   // Zona horaria en la que se muestran las horas.
   zona: "Europe/Madrid"
