@@ -13,6 +13,9 @@
   const qs = new URLSearchParams(location.search);
   if (qs.get("repo")) CFG.repo = qs.get("repo");
   const DEMO = qs.has("demo") || !CFG.repo;
+  // Panel servido por este PC: lee el estado directamente y puede guardar cambios en el calendario.
+  const local = ["127.0.0.1", "localhost"].includes(location.hostname) && (CFG.local === true || qs.has("local"));
+  const EDITA = local && CFG.local === true;
 
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -90,7 +93,11 @@
     const [owner, repo] = CFG.repo.split("/");
     try {
       let res;
-      if (!usarRaw) {
+      if (local) {
+        res = await fetch("estado.json", {cache: "no-store", headers: etag ? { "If-None-Match": etag } : {}});
+        if (res.status === 304) { lastOk = Date.now(); data.actualizado = new Date().toISOString(); return true; }
+        if (res.ok) etag = res.headers.get("ETag");
+      } else if (!usarRaw) {
         const url = `https://api.github.com/repos/${owner}/${repo}/contents/${CFG.archivo_estado}?ref=${encodeURIComponent(CFG.rama_estado)}`;
         const h = { Accept: "application/vnd.github.raw+json" };
         if (etag) h["If-None-Match"] = etag;
@@ -99,7 +106,7 @@
         if (res.status === 403 || res.status === 429) { usarRaw = true; setTimeout(() => (usarRaw = false), 15 * 60 * 1000); }
         else if (res.ok) etag = res.headers.get("ETag");
       }
-      if (usarRaw) {
+      if (usarRaw && !local) {
         res = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${CFG.rama_estado}/${CFG.archivo_estado}?t=${Date.now()}`, { cache: "no-store" });
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -153,14 +160,16 @@
     renderResumen(c);
     renderAnillo(c);
     const reproduciendo = [...document.querySelectorAll(".short video")].some((v) => !v.paused);
-    if (!reproduciendo) renderShorts(c);
+    if (!reproduciendo && !editando()) renderShorts(c);
+    renderPreparacion(c);
+    renderTemas(c);
     renderHistory(c);
     if (fichaId) renderFicha(c, fichaId);
-    const n = ((c.shorts && c.shorts.items) || []).length;
+    const n = pendientes(c).length;
     $("#n-shorts").textContent = n ? n : "";
     $("#foot").textContent = DEMO
       ? "Modo ejemplo · configura el repositorio en config.js"
-      : `Datos de ${CFG.repo} · rama ${CFG.rama_estado}`;
+      : EDITA ? "Panel de este PC · en directo" : `Datos de ${CFG.repo} · rama ${CFG.rama_estado}`;
   }
 
   function renderTabs() {
@@ -181,10 +190,12 @@
     live.classList.remove("stale", "off");
     if (DEMO) { txt.textContent = "Ejemplo"; live.classList.add("stale"); }
     else if (!lastOk) { txt.textContent = "Esperando al PC"; live.classList.add("off"); }
+    else if (EDITA && Date.now() - lastOk > 15000) { txt.textContent = "Panel cerrado en el PC"; live.classList.add("off"); }
+    else if (EDITA && !trabajando) txt.textContent = "Conectado";
     else if (trabajando && age > 600) { txt.textContent = "PC sin señal"; live.classList.add("off"); }
     else if (trabajando) txt.textContent = "En directo";
     else { txt.textContent = "En reposo"; live.classList.add("stale"); }
-    $("#sync").textContent = upd ? `Actualizado ${fmtRel(upd)} · ${fmtHora(upd)}` : "Esperando datos…";
+    $("#sync").textContent = upd ? `Actualizado ${fmtRel(new Date(Math.min(upd, Date.now() - 1)))} · ${fmtHora(upd)}` : "Esperando datos…";
 
     const b = $("#banner");
     const pc = data && data.pc;
@@ -194,7 +205,7 @@
     else b.hidden = true;
   }
 
-  const ETIQ = { en_curso: "Trabajando", hecho: "Terminado", error: "Con error", inactivo: "En reposo", pendiente: "En cola", aviso: "Con avisos", saltado: "Saltado" };
+  const ETIQ = { en_curso: "Trabajando", hecho: "Terminado", error: "Con error", inactivo: "En reposo", pendiente: "En cola", aviso: "Con avisos", saltado: "Saltado", pausa: "En pausa" };
 
   // Arriba, solo lo esencial: canal, tema, progreso global con ETA y estado del PC.
   function renderResumen(c) {
@@ -208,7 +219,7 @@
     if (ej.estado === "en_curso") pie = `Falta <b>${fmtDur((k.eta - Date.now()) / 1000)}</b> · fin <b>${fmtHora(k.eta)}</b>`;
     else if (ej.estado === "hecho" && ej.fin) pie = `Terminado a las <b>${fmtHora(D(ej.fin))}</b>${v.publicacion ? ` · estreno <b>${fmtDia(D(v.publicacion))}, ${fmtHora(D(v.publicacion))}</b>` : ""}`;
     else if (ej.estado === "error") pie = esc(ej.mensaje || "Algo ha fallado: toca el agente en rojo");
-    else pie = "Esperando la próxima ejecución";
+    else pie = esc(ej.mensaje || "Esperando la próxima ejecución");
     $("#resumen").className = `resumen ${esc(ej.estado)}`;
     $("#resumen").innerHTML = `
       <div class="r-top">
@@ -216,7 +227,7 @@
         <span class="pill ${esc(ej.estado)}">${ETIQ[ej.estado] || esc(ej.estado)}</span>
         ${bat}
       </div>
-      <h2 class="r-tema">${esc(v.titulo || ej.tema || "Esperando el siguiente vídeo")}</h2>
+      <h2 class="r-tema">${esc(v.titulo || ej.tema || (c.flujo === "shorts" ? "Esperando el siguiente Short" : "Esperando el siguiente vídeo"))}</h2>
       <div class="r-barra" role="progressbar" aria-valuenow="${k.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${k.pct}%"></i></div>
       <div class="r-pie"><b class="r-pct">${k.pct}%</b><span>${pie}</span>
         ${v.url ? `<a class="r-link" href="${esc(v.url)}" target="_blank" rel="noopener">${ico("youtube")}Studio</a>` : ""}</div>`;
@@ -434,20 +445,43 @@
 
   // Marcas de "ya subido" guardadas en este navegador.
   const marcaKey = (id, p) => `panel.subido.${id}.${p}`;
-  const marcado = (id, p) => localStorage.getItem(marcaKey(id, p)) === "1";
+  const delPC = (id) => ((((canal() || {}).shorts || {}).items) || []).find((s) => s.id === id) || {};
+  const marcado = (id, p) => (EDITA ? !!delPC(id)[p] : localStorage.getItem(marcaKey(id, p)) === "1" || !!delPC(id)[p]);
+
+  // Lo subido a las dos plataformas se quita de la lista un día después de su hora.
+  const pendientes = (c) => ((c.shorts && c.shorts.items) || []).filter((s) =>
+    c.flujo !== "shorts" || !(marcado(s.id, "yt") && marcado(s.id, "tt")) || Date.now() - D(s.hora) < 24 * 3600e3);
+
+  // Solo se repinta lo que cambia: así no parpadean las imágenes ni se pierde lo que se está pulsando.
+  const pintar = (sel, h) => { const el = $(sel); if (el._h !== h) { el._h = h; el.innerHTML = h; } };
+  const editando = () => !!document.querySelector(".mover:not([hidden])");
+
+  async function guardar(datos) {
+    try {
+      const r = await fetch("api/agenda", { method: "POST", headers: { "Content-Type": "application/json", "X-Panel": "1" }, body: JSON.stringify(datos) });
+      const j = await r.json();
+      if (!r.ok) { toast(j.error || "No se ha podido guardar"); return false; }
+      await cargar();
+      return true;
+    } catch { toast("El panel del PC no responde"); return false; }
+  }
 
   function renderShorts(c) {
     const sh = c.shorts || { items: [] };
-    const items = (sh.items || []).slice();
     const now = Date.now();
+    const items = pendientes(c);
     const hint = $("#shorts-hint");
+    document.querySelector(".seg").hidden = c.flujo === "shorts";
     if (!items.length) {
       hint.textContent = "";
       $("#next").hidden = true;
-      $("#shorts").innerHTML = `<div class="empty">Los Shorts aparecerán aquí cuando el clipper termine.</div>`;
+      pintar("#shorts", `<div class="empty">Los Shorts aparecerán aquí con su hora cuando estén terminados.</div>`);
       return;
     }
-    hint.textContent = `${items.length} Shorts del vídeo del ${fmtDia(D(sh.fecha_video + "T12:00:00"))}. Descárgalo, copia el texto y márcalo cuando lo subas.`;
+    const faltan = items.filter((s) => !(marcado(s.id, "yt") && marcado(s.id, "tt"))).length;
+    hint.textContent = c.flujo === "shorts"
+      ? `${faltan ? `${faltan} por subir` : "Todo subido"}. Descárgalo, copia el texto y márcalo cuando lo subas.`
+      : `${items.length} Shorts del vídeo del ${fmtDia(D(sh.fecha_video + "T12:00:00"))}. Descárgalo, copia el texto y márcalo cuando lo subas.`;
     items.sort(orden === "rank" ? (a, b) => a.rank - b.rank : (a, b) => D(a.hora) - D(b.hora));
 
     const sig = items.slice().sort((a, b) => D(a.hora) - D(b.hora))
@@ -458,11 +492,11 @@
       const falta = (D(sig.hora) - now) / 1000;
       nx.innerHTML = `
         <span class="ic">${ico("bell")}</span>
-        <div class="t"><b>Siguiente: ${esc(sig.titulo)}</b><span>${fmtDia(D(sig.hora))} a las ${fmtHora(D(sig.hora))} · Short n.º ${sig.rank}</span></div>
+        <div class="t"><b>Siguiente: ${esc(sig.titulo)}</b><span>${fmtDia(D(sig.hora))} a las ${fmtHora(D(sig.hora))}${c.flujo === "shorts" ? "" : ` · Short n.º ${sig.rank}`}</span></div>
         <div class="cd" data-cd="${esc(sig.hora)}">${falta > 0 ? fmtDur(falta) : "¡Ahora!"}</div>`;
     } else nx.hidden = true;
 
-    $("#shorts").innerHTML = items.map((s) => {
+    pintar("#shorts", items.map((s) => {
       const hora = D(s.hora);
       const yt = marcado(s.id, "yt"), tt = marcado(s.id, "tt");
       const past = hora < now;
@@ -476,7 +510,8 @@
           <div class="media">
             ${media}
             <div class="tags">
-              <span class="chip ${s.rank === 1 ? "gold" : ""}">${ico("trophy")}${s.rank === 1 ? "El mejor" : `n.º ${s.rank}`}</span>
+              ${s.muestra ? `<span class="chip gold">Muestra, no subir</span>` : c.flujo === "shorts" ? `<span class="chip">${ico("film")}${yt && tt ? "Subido" : past ? "Toca subirlo" : "Programado"}</span>`
+                : `<span class="chip ${s.rank === 1 ? "gold" : ""}">${ico("trophy")}${s.rank === 1 ? "El mejor" : `n.º ${s.rank}`}</span>`}
               <span class="chip time">${ico("clock")}${fmtHora(hora)} · ${fmtDia(hora)}</span>
             </div>
             ${s.duracion_s ? `<span class="chip dur">${fmtMMSS(s.duracion_s)}</span>` : ""}
@@ -484,6 +519,7 @@
           <div class="body">
             ${s.video ? `<span class="chip" style="margin-bottom:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(s.video)}">${esc(s.video)}</span>` : ""}
             <div class="title">${esc(s.titulo)}</div>
+            ${s.caduca && diaKey(hora) > s.caduca ? `<div class="desc">⚠️ Los datos se revisaron hasta el ${fmtDia(D(s.caduca + "T12:00:00"))}. Adelántalo o pide otra revisión.</div>` : ""}
             ${typeof s.puntuacion === "number" ? `<div class="score"><span>Gancho</span><span class="meter"><i style="width:${Math.min(100, s.puntuacion * 10)}%"></i></span><b>${s.puntuacion.toFixed(1)}</b></div>` : ""}
             ${s.youtube || s.tiktok ? "" : (s.descripcion ? `<div class="desc">${esc(s.descripcion)}</div>` : "")}
             ${s.youtube || s.tiktok ? "" : ((s.hashtags || []).length ? `<div class="hash">${esc(s.hashtags.join(" "))}</div>` : "")}
@@ -518,9 +554,36 @@
               <button class="btn sm" data-mark="yt" aria-pressed="${yt}">${ico("youtube")}${yt ? "Subido" : "YouTube"}</button>
               <button class="btn sm" data-mark="tt" aria-pressed="${tt}">${ico("tiktok")}${tt ? "Subido" : "TikTok"}</button>
             </div>
+            ${EDITA && !s.muestra ? `
+            <div class="row"><button class="btn sm" data-mover>${ico("clock")}Cambiar hora</button><button class="btn sm" data-descartar>${ico("x")}Descartar</button></div>
+            <div class="mover" hidden><input type="datetime-local" aria-label="Nueva fecha y hora" value="${esc(diaKey(hora) + "T" + fmtHora(hora))}"><button class="btn primary sm" data-guardar-hora>Guardar</button></div>` : ""}
           </div>
         </article>`;
-    }).join("");
+    }).join(""));
+  }
+
+  function renderPreparacion(c) {
+    const p = c.preparacion || [];
+    $("#preparacion").hidden = !p.length;
+    pintar("#prep-lista", p.map((x) => `
+      <div class="hrow">
+        <span class="d">${fmtDia(D(x.hora))} · ${fmtHora(D(x.hora))}</span>
+        <span class="tt" title="${esc(x.titulo)}">${esc(x.titulo)}</span>
+        <span class="m">Hora prevista</span>
+        <span class="pill ${x.revisar ? "error" : x.trabajando ? "en_curso" : ""}">${esc(x.etapa)}</span>
+      </div>`).join(""));
+  }
+
+  function renderTemas(c) {
+    const t = c.temas || { items: [] };
+    document.querySelector('[data-vista="temas"]').hidden = c.flujo !== "shorts";
+    $("#temas-hint").textContent = t.fecha ? `Cola del ${fmtDia(D(t.fecha + "T12:00:00"))}, de mayor a menor interés. Codex comprueba cada tema en la fuente oficial antes de escribirlo.` : "";
+    pintar("#temas", (t.items || []).length ? t.items.map((x) => `
+      <div class="hrow tema">
+        <span class="d">${esc(x.puntos)} puntos</span>
+        <span class="tt">${esc(x.tema)}<small>${esc([x.fuente, ...(x.motivos || [])].join(" · "))}</small></span>
+        ${/^https:\/\//.test(x.url || "") ? `<a class="btn sm" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="Abrir la fuente">${ico("external")}</a>` : "<span></span>"}
+      </div>`).join("") : `<div class="empty" style="border:0">Aún no hay temas en la cola.</div>`);
   }
 
   function renderHistory(c) {
@@ -569,9 +632,29 @@
     const mk = e.target.closest("[data-mark]");
     if (mk) {
       const id = mk.closest(".short").dataset.id, p = mk.dataset.mark, k = marcaKey(id, p);
+      if (delPC(id).muestra) { toast("Es una muestra: no se sube"); return; }
+      if (EDITA) {
+        if (await guardar({ id, [p]: !marcado(id, p) })) { toast(marcado(id, p) ? `Marcado como subido a ${p === "yt" ? "YouTube" : "TikTok"}` : "Marca quitada"); render(); }
+        return;
+      }
       if (marcado(id, p)) localStorage.removeItem(k); else localStorage.setItem(k, "1");
       toast(marcado(id, p) ? `Marcado como subido a ${p === "yt" ? "YouTube" : "TikTok"}` : "Marca quitada");
       render(); return;
+    }
+
+    const mv = e.target.closest("[data-mover]");
+    if (mv) { const m = mv.closest(".short").querySelector(".mover"); m.hidden = !m.hidden; return; }
+    const gh = e.target.closest("[data-guardar-hora]");
+    if (gh) {
+      const f = gh.closest(".mover");
+      if (await guardar({ id: gh.closest(".short").dataset.id, hora: f.querySelector("input").value })) { f.hidden = true; toast("Hora cambiada"); render(); }
+      return;
+    }
+    const ds = e.target.closest("[data-descartar]");
+    if (ds) {
+      if (!confirm("¿Quitar este Short del calendario? El vídeo se conserva en el PC.")) return;
+      if (await guardar({ id: ds.closest(".short").dataset.id, estado: "descartado" })) { toast("Quitado del calendario"); render(); }
+      return;
     }
 
     const play = e.target.closest(".play");
@@ -596,7 +679,7 @@
     const trabajando = ((data && data.canales) || []).some((c) => c.ejecucion && c.ejecucion.estado === "en_curso");
     clearTimeout(timer);
     const sinUrl = ((data && data.canales) || []).some((c) => ((c.shorts && c.shorts.items) || []).some((s) => !s.url));
-    timer = setTimeout(ciclo, (DEMO ? 15 : !ok || sinUrl ? 30 : trabajando ? CFG.refresco_trabajando_s : CFG.refresco_reposo_s) * 1000);
+    timer = setTimeout(ciclo, (local ? 2 : DEMO ? 15 : !ok || sinUrl ? 30 : trabajando ? CFG.refresco_trabajando_s : CFG.refresco_reposo_s) * 1000);
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) ciclo(); });
   ciclo();
@@ -631,7 +714,7 @@
       pc: { en_linea: true, bateria: 92, enchufado: true },
       canales: [
         {
-          id: "economia-personal", nombre: "Euros Claros", color: "#22c55e", activo: true,
+          id: "economia-personal", nombre: "Folio y Futuro", color: "#22c55e", activo: true,
           ejecucion: {
             fecha_video: hoy, tema: "Pensiones 2027: cuánto suben", estado: "en_curso", inicio: t(-74),
             agentes: [

@@ -101,3 +101,14 @@ Cada día el PC crea una Release `shorts-AAAA-MM-DD` y sube los 6 Shorts (y su m
 ## Nunca
 
 - Nada de `secretos\`, tokens, claves ni rutas del PC dentro de `estado.json`. El repositorio es público.
+
+## Canal de solo Shorts
+
+Con `"flujo": "shorts"` el canal lleva además:
+
+- `shorts.items[]`: `youtube` y `tiktok` (textos por plataforma), `caduca` (fecha hasta la que valen los datos), `yt` y `tt` (ya subido) y, solo en el panel del PC, `muestra`.
+- `preparacion[]`: `titulo`, `etapa`, `trabajando`, `revisar` y `hora` prevista.
+- `temas`: `fecha` e `items[]` con `tema`, `puntos`, `fuente`, `url` y `motivos`.
+- `ejecucion.estado` puede ser `pausa`.
+
+El panel del PC (`python -B -m shorts.panel_local`) sirve estos mismos datos en `127.0.0.1:8770`, se refresca cada 2 segundos y guarda marcas y horas en el calendario. En la web pública las marcas se guardan en el navegador.

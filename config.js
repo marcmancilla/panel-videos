@@ -9,7 +9,7 @@ window.PANEL_CONFIG = {
   archivo_estado: "estado.json",
 
   // Cada cuántos segundos se consulta el estado.
-  refresco_trabajando_s: 45, // mientras hay un vídeo en marcha
+  refresco_trabajando_s: 65, // mientras hay un vídeo en marcha (GitHub admite 60 consultas por hora)
   refresco_reposo_s: 300,    // cuando no hay nada en marcha
 
   // Zona horaria en la que se muestran las horas.
