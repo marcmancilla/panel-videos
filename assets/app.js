@@ -483,6 +483,10 @@
       ? `${faltan ? `${faltan} por subir` : "Todo subido"}. Descárgalo, copia el texto y márcalo cuando lo subas.`
       : `${items.length} Shorts del vídeo del ${fmtDia(D(sh.fecha_video + "T12:00:00"))}. Descárgalo, copia el texto y márcalo cuando lo subas.`;
     items.sort(orden === "rank" ? (a, b) => a.rank - b.rank : (a, b) => D(a.hora) - D(b.hora));
+    // En el canal de Shorts, primero lo que viene, agrupado por día; lo que ya pasó de hora queda al final.
+    const porDia = c.flujo === "shorts";
+    if (porDia) items.sort((a, b) => (D(a.hora) < now) - (D(b.hora) < now) || D(a.hora) - D(b.hora));
+    let grupo = null;
 
     const sig = items.slice().sort((a, b) => D(a.hora) - D(b.hora))
       .find((s) => !(marcado(s.id, "yt") && marcado(s.id, "tt")) && D(s.hora) > now - 30 * 60 * 1000);
@@ -505,7 +509,10 @@
            <button class="play" aria-label="Ver Short"><span><svg viewBox="0 0 24 24">${P.play}</svg></span></button>`
         : `<div class="ph">${ico("film")}</div>`;
       const texto = [s.descripcion, (s.hashtags || []).join(" ")].filter(Boolean).join("\n\n");
-      return `
+      const nombre = past ? "Ya ha pasado su hora" : fmtDia(hora);
+      const cabecera = porDia && nombre !== grupo ? `<h3 class="dia">${esc(nombre)}</h3>` : "";
+      grupo = nombre;
+      return `${cabecera}
         <article class="short ${yt && tt ? "done" : ""} ${past ? "past" : ""}" data-id="${esc(s.id)}">
           <div class="media">
             ${media}
