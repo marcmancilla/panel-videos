@@ -1,0 +1,758 @@
+{
+ "version": 1,
+ "actualizado": "2026-12-25T12:34:43+01:00",
+ "pc": {
+  "en_linea": true,
+  "bateria": 89,
+  "enchufado": false
+ },
+ "canales": [
+  {
+   "id": "economia-personal",
+   "nombre": "Folio y Futuro",
+   "color": "#FFFFFF",
+   "activo": true,
+   "ejecucion": {
+    "fecha_video": "2026-12-25",
+    "tema": "Pareja de hecho: cuándo cobras la pensión de viudedad",
+    "estado": "hecho",
+    "inicio": "2026-12-25T11:21:36+00:00",
+    "fin": "2026-12-25T11:33:34+00:00",
+    "eta_fin": null,
+    "mensaje": null,
+    "agentes": [
+     {
+      "id": "tendencias",
+      "nombre": "Buscador",
+      "rol": "Reúne temas del BOE y webs oficiales",
+      "estado": "hecho",
+      "detalle": "Pensión de viudedad: por qué vivir juntos muchos años no basta si sois pareja de hecho, qué registro y qué plazos exige la ley y cuánto se cobra, con un ejemplo en euros",
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 20,
+      "progreso": null
+     },
+     {
+      "id": "investigador",
+      "nombre": "Codex investiga",
+      "rol": "Busca los datos en la fuente oficial",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": "2026-12-25T11:21:36+00:00",
+      "fin": "2026-12-25T11:23:24+00:00",
+      "estimado_s": 98,
+      "progreso": null
+     },
+     {
+      "id": "guionista",
+      "nombre": "Claude escribe",
+      "rol": "Guion, ganchos y pregunta final",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": "2026-12-25T11:25:20+00:00",
+      "fin": "2026-12-25T11:25:38+00:00",
+      "estimado_s": 27,
+      "progreso": null
+     },
+     {
+      "id": "revisor",
+      "nombre": "Codex revisa",
+      "rol": "Contrasta el guion con las fuentes",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": "2026-12-25T11:26:39+00:00",
+      "fin": "2026-12-25T11:27:26+00:00",
+      "estimado_s": 45,
+      "progreso": null
+     },
+     {
+      "id": "locutor",
+      "nombre": "Locutor",
+      "rol": "Pone la voz",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 299,
+      "progreso": null
+     },
+     {
+      "id": "subtitulos",
+      "nombre": "Subtítulos",
+      "rol": "Sincroniza cada palabra",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 24,
+      "progreso": null
+     },
+     {
+      "id": "montador",
+      "nombre": "Montador",
+      "rol": "Monta el vídeo vertical",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 64,
+      "progreso": null
+     },
+     {
+      "id": "calidad",
+      "nombre": "Calidad",
+      "rol": "Comprueba imagen, sonido y duración",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 2,
+      "progreso": null
+     },
+     {
+      "id": "publicador",
+      "nombre": "Entrega",
+      "rol": "Deja el Short listo con su hora",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 5,
+      "progreso": null
+     }
+    ]
+   },
+   "video": null,
+   "shorts": {
+    "fecha_video": null,
+    "items": [
+     {
+      "id": "bono-social-electrico-descuentos-requisitos",
+      "rank": 1,
+      "puntuacion": null,
+      "hora": "2026-12-23T17:00+01:00",
+      "titulo": "Bono social de la luz: requisitos y cómo pedirlo",
+      "descripcion": "Descuento del 42,5 % o 57,5 %, límite de renta, tope de consumo y cómo solicitarlo.\n\n#shorts #bonosocial #luz #factura",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Bono social de la luz: requisitos y cómo pedirlo",
+       "descripcion": "Descuento del 42,5 % o 57,5 %, límite de renta, tope de consumo y cómo solicitarlo.\n\n#shorts #bonosocial #luz #factura",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Descuento del 42,5 % o 57,5 %, límite de renta, tope de consumo y cómo solicitarlo. #bonosocial #luz #factura #pvpc",
+       "comentario_fijado": null
+      },
+      "duracion_s": 60,
+      "archivo": "bono-social-electrico-descuentos-requisitos.mp4",
+      "peso_mb": 14.0,
+      "caduca": "2027-01-15",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/bono-social-electrico-descuentos-requisitos.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/bono-social-electrico-descuentos-requisitos.jpg"
+     },
+     {
+      "id": "gordo-navidad-2026-impuestos-decimo-compartido",
+      "rank": 2,
+      "puntuacion": null,
+      "hora": "2026-12-23T19:30+01:00",
+      "titulo": "Gordo de Navidad 2026: cuánto cobras y si lo compartes",
+      "descripcion": "Retención del Gordo 2026 por décimo y cómo se reparte la exención al compartirlo.\n\n#shorts #loteria #gordo #irpf",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Gordo de Navidad 2026: cuánto cobras y si lo compartes",
+       "descripcion": "Retención del Gordo 2026 por décimo y cómo se reparte la exención al compartirlo.\n\n#shorts #loteria #gordo #irpf",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Retención del Gordo 2026 por décimo y cómo se reparte la exención al compartirlo. #loteria #gordo #irpf #hacienda",
+       "comentario_fijado": null
+      },
+      "duracion_s": 58,
+      "archivo": "gordo-navidad-2026-impuestos-decimo-compartido.mp4",
+      "peso_mb": 13.6,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-23/gordo-navidad-2026-impuestos-decimo-compartido.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-23/gordo-navidad-2026-impuestos-decimo-compartido.jpg"
+     },
+     {
+      "id": "amortizar-hipoteca-cuota-o-plazo",
+      "rank": 3,
+      "puntuacion": null,
+      "hora": "2026-12-23T22:00+01:00",
+      "titulo": "Amortizar hipoteca: ¿bajar cuota o acortar plazo?",
+      "descripcion": "Ejemplo: adelantar 10.000 € a la hipoteca bajando cuota o plazo. Qué mirar antes.\n\n#shorts #amortizar #hipoteca #cuota",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Amortizar hipoteca: ¿bajar cuota o acortar plazo?",
+       "descripcion": "Ejemplo: adelantar 10.000 € a la hipoteca bajando cuota o plazo. Qué mirar antes.\n\n#shorts #amortizar #hipoteca #cuota",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Ejemplo: adelantar 10.000 € a la hipoteca bajando cuota o plazo. Qué mirar antes. #amortizar #hipoteca #cuota #plazo",
+       "comentario_fijado": null
+      },
+      "duracion_s": 58,
+      "archivo": "amortizar-hipoteca-cuota-o-plazo.mp4",
+      "peso_mb": 14.0,
+      "caduca": "2027-01-22",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/amortizar-hipoteca-cuota-o-plazo.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/amortizar-hipoteca-cuota-o-plazo.jpg"
+     },
+     {
+      "id": "irpf-2026-donativo-plan-pensiones-31-diciembre",
+      "rank": 4,
+      "puntuacion": null,
+      "hora": "2026-12-24T08:30+01:00",
+      "titulo": "IRPF 2026: donativos y plan de pensiones hasta el 31/12",
+      "descripcion": "IRPF 2026, territorio común. Donar 250 € puede costarte 50 €. Hasta el 31/12.\n\n#shorts #irpf #donativos #pensiones",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "IRPF 2026: donativos y plan de pensiones hasta el 31/12",
+       "descripcion": "IRPF 2026, territorio común. Donar 250 € puede costarte 50 €. Hasta el 31/12.\n\n#shorts #irpf #donativos #pensiones",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "IRPF 2026, territorio común. Donar 250 € puede costarte 50 €. Hasta el 31/12. #irpf #donativos #pensiones #renta",
+       "comentario_fijado": null
+      },
+      "duracion_s": 58,
+      "archivo": "irpf-2026-donativo-plan-pensiones-31-diciembre.mp4",
+      "peso_mb": 14.2,
+      "caduca": "2026-12-31",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-24/irpf-2026-donativo-plan-pensiones-31-diciembre.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-24/irpf-2026-donativo-plan-pensiones-31-diciembre.jpg"
+     },
+     {
+      "id": "devolucion-regalos-navidad-2026",
+      "rank": 5,
+      "puntuacion": null,
+      "hora": "2026-12-24T11:30+01:00",
+      "titulo": "Devolver regalos de Navidad: los plazos que puedes perder",
+      "descripcion": "14 días online, 3 años por defectos de origen en bienes nuevos y devoluciones en tienda\n\n#shorts #regalos #devoluciones #consumo",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Devolver regalos de Navidad: los plazos que puedes perder",
+       "descripcion": "14 días online, 3 años por defectos de origen en bienes nuevos y devoluciones en tienda\n\n#shorts #regalos #devoluciones #consumo",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "14 días online, 3 años por defectos de origen en bienes nuevos y devoluciones en tienda #regalos #devoluciones #consumo #navidad",
+       "comentario_fijado": null
+      },
+      "duracion_s": 50,
+      "archivo": "devolucion-regalos-navidad-2026.mp4",
+      "peso_mb": 11.9,
+      "caduca": "2027-01-22",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/devolucion-regalos-navidad-2026.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/devolucion-regalos-navidad-2026.jpg"
+     },
+     {
+      "id": "comision-inmobiliaria-alquiler-vivienda-habitual",
+      "rank": 6,
+      "puntuacion": null,
+      "hora": "2026-12-24T14:30+01:00",
+      "titulo": "¿Comisión de inmobiliaria? En tu vivienda habitual, 0 €",
+      "descripcion": "Quién paga la gestión del alquiler, cuándo sí cobran extras y cómo reclamar en Madrid.\n\n#shorts #alquiler #inmobiliaria #inquilino",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "¿Comisión de inmobiliaria? En tu vivienda habitual, 0 €",
+       "descripcion": "Quién paga la gestión del alquiler, cuándo sí cobran extras y cómo reclamar en Madrid.\n\n#shorts #alquiler #inmobiliaria #inquilino",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Quién paga la gestión del alquiler, cuándo sí cobran extras y cómo reclamar en Madrid. #alquiler #inmobiliaria #inquilino #lau",
+       "comentario_fijado": null
+      },
+      "duracion_s": 53,
+      "archivo": "comision-inmobiliaria-alquiler-vivienda-habitual.mp4",
+      "peso_mb": 13.3,
+      "caduca": "2027-01-22",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-24/comision-inmobiliaria-alquiler-vivienda-habitual.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-24/comision-inmobiliaria-alquiler-vivienda-habitual.jpg"
+     },
+     {
+      "id": "arras-penitenciales-10000-desistir",
+      "rank": 7,
+      "puntuacion": null,
+      "hora": "2026-12-24T19:30+01:00",
+      "titulo": "Arras de 10.000 €: cuánto pierdes y cuánto recuperas",
+      "descripcion": "Ejemplo con arras penitenciales: si desistes tú o el vendedor, y la excepción catalana.\n\n#shorts #arras #vivienda #hipoteca",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Arras de 10.000 €: cuánto pierdes y cuánto recuperas",
+       "descripcion": "Ejemplo con arras penitenciales: si desistes tú o el vendedor, y la excepción catalana.\n\n#shorts #arras #vivienda #hipoteca",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Ejemplo con arras penitenciales: si desistes tú o el vendedor, y la excepción catalana. #arras #vivienda #hipoteca #cataluna",
+       "comentario_fijado": null
+      },
+      "duracion_s": 53,
+      "archivo": "arras-penitenciales-10000-desistir.mp4",
+      "peso_mb": 13.6,
+      "caduca": "2027-01-22",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-24/arras-penitenciales-10000-desistir.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-24/arras-penitenciales-10000-desistir.jpg"
+     },
+     {
+      "id": "garantia-depositos-dos-titulares-dos-bancos",
+      "rank": 8,
+      "puntuacion": null,
+      "hora": "2026-12-24T22:00+01:00",
+      "titulo": "Dos cuentas en un banco: límite de 100.000 €",
+      "descripcion": "Cuánto cubre el FGD: dos cuentas, dos titulares o dos bancos. Reglas a 23/12/2026.\n\n#shorts #fgd #bancos #ahorro",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Dos cuentas en un banco: límite de 100.000 €",
+       "descripcion": "Cuánto cubre el FGD: dos cuentas, dos titulares o dos bancos. Reglas a 23/12/2026.\n\n#shorts #fgd #bancos #ahorro",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Cuánto cubre el FGD: dos cuentas, dos titulares o dos bancos. Reglas a 23/12/2026. #fgd #bancos #ahorro #depositos",
+       "comentario_fijado": null
+      },
+      "duracion_s": 53,
+      "archivo": "garantia-depositos-dos-titulares-dos-bancos.mp4",
+      "peso_mb": 12.9,
+      "caduca": "2027-01-22",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-24/garantia-depositos-dos-titulares-dos-bancos.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-24/garantia-depositos-dos-titulares-dos-bancos.jpg"
+     },
+     {
+      "id": "renta-dos-pagadores-un-euro",
+      "rank": 9,
+      "puntuacion": null,
+      "hora": "2026-12-25T08:30+01:00",
+      "titulo": "Dos pagadores: 1 € puede obligarte a declarar la Renta",
+      "descripcion": "Límite de 22.000 € o 15.876 € y por qué la Renta sale a pagar. IRPF 2026, régimen común.\n\n#shorts #renta #irpf #pagadores",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Dos pagadores: 1 € puede obligarte a declarar la Renta",
+       "descripcion": "Límite de 22.000 € o 15.876 € y por qué la Renta sale a pagar. IRPF 2026, régimen común.\n\n#shorts #renta #irpf #pagadores",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Límite de 22.000 € o 15.876 € y por qué la Renta sale a pagar. IRPF 2026, régimen común. #renta #irpf #pagadores #nomina",
+       "comentario_fijado": null
+      },
+      "duracion_s": 60,
+      "archivo": "renta-dos-pagadores-un-euro.mp4",
+      "peso_mb": 13.2,
+      "caduca": "2026-12-31",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/renta-dos-pagadores-un-euro.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/renta-dos-pagadores-un-euro.jpg"
+     },
+     {
+      "id": "seguro-hipoteca-otra-compania",
+      "rank": 10,
+      "puntuacion": null,
+      "hora": "2026-12-25T11:30+01:00",
+      "titulo": "Seguro de la hipoteca: puedes llevarlo a otra compañía",
+      "descripcion": "Qué protege la Ley 5/2019 al cambiar de seguro y cuándo podrías perder la bonificación.\n\n#shorts #hipoteca #seguro #bonificacion",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Seguro de la hipoteca: puedes llevarlo a otra compañía",
+       "descripcion": "Qué protege la Ley 5/2019 al cambiar de seguro y cuándo podrías perder la bonificación.\n\n#shorts #hipoteca #seguro #bonificacion",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Qué protege la Ley 5/2019 al cambiar de seguro y cuándo podrías perder la bonificación. #hipoteca #seguro #bonificacion #banco",
+       "comentario_fijado": null
+      },
+      "duracion_s": 56,
+      "archivo": "seguro-hipoteca-otra-compania.mp4",
+      "peso_mb": 15.6,
+      "caduca": "2027-01-23",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/seguro-hipoteca-otra-compania.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/seguro-hipoteca-otra-compania.jpg"
+     },
+     {
+      "id": "fianza-alquiler-3000-intereses",
+      "rank": 11,
+      "puntuacion": null,
+      "hora": "2026-12-25T14:30+01:00",
+      "titulo": "Alquiler: 3.000 € en garantías e intereses de la fianza",
+      "descripcion": "Fianza, garantía extra e intereses por retraso: ejemplo con alquiler de 1.000 €.\n\n#shorts #fianza #alquiler #garantia",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Alquiler: 3.000 € en garantías e intereses de la fianza",
+       "descripcion": "Fianza, garantía extra e intereses por retraso: ejemplo con alquiler de 1.000 €.\n\n#shorts #fianza #alquiler #garantia",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Fianza, garantía extra e intereses por retraso: ejemplo con alquiler de 1.000 €. #fianza #alquiler #garantia #lau",
+       "comentario_fijado": null
+      },
+      "duracion_s": 56,
+      "archivo": "fianza-alquiler-3000-intereses.mp4",
+      "peso_mb": 14.6,
+      "caduca": "2027-01-23",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/fianza-alquiler-3000-intereses.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/fianza-alquiler-3000-intereses.jpg"
+     },
+     {
+      "id": "paro-plazo-dia-tarde-630",
+      "rank": 12,
+      "puntuacion": null,
+      "hora": "2026-12-25T19:30+01:00",
+      "titulo": "Pedir el paro un día tarde puede costarte 630 €",
+      "descripcion": "Ejemplo con 30 € diarios: cómo se cuentan los 15 días hábiles y qué pierdes si te pasas.\n\n#shorts #paro #desempleo #plazos",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Pedir el paro un día tarde puede costarte 630 €",
+       "descripcion": "Ejemplo con 30 € diarios: cómo se cuentan los 15 días hábiles y qué pierdes si te pasas.\n\n#shorts #paro #desempleo #plazos",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Ejemplo con 30 € diarios: cómo se cuentan los 15 días hábiles y qué pierdes si te pasas. #paro #desempleo #plazos #prestacion",
+       "comentario_fijado": null
+      },
+      "duracion_s": 54,
+      "archivo": "paro-plazo-dia-tarde-630.mp4",
+      "peso_mb": 14.6,
+      "caduca": "2027-01-23",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/paro-plazo-dia-tarde-630.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/paro-plazo-dia-tarde-630.jpg"
+     },
+     {
+      "id": "cargo-tarjeta-no-autorizado-errores",
+      "rank": 13,
+      "puntuacion": null,
+      "hora": "2026-12-25T22:00+01:00",
+      "titulo": "Compra con tarjeta robada: cuánto recuperas y cuándo no",
+      "descripcion": "Cargo no autorizado: qué hacer, cuándo te devuelven el dinero y cuándo pierdes más.\n\n#shorts #tarjeta #fraude #banco",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Compra con tarjeta robada: cuánto recuperas y cuándo no",
+       "descripcion": "Cargo no autorizado: qué hacer, cuándo te devuelven el dinero y cuándo pierdes más.\n\n#shorts #tarjeta #fraude #banco",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Cargo no autorizado: qué hacer, cuándo te devuelven el dinero y cuándo pierdes más. #tarjeta #fraude #banco #reclamar",
+       "comentario_fijado": null
+      },
+      "duracion_s": 56,
+      "archivo": "cargo-tarjeta-no-autorizado-errores.mp4",
+      "peso_mb": 13.2,
+      "caduca": "2027-01-23",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/cargo-tarjeta-no-autorizado-errores.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/cargo-tarjeta-no-autorizado-errores.jpg"
+     },
+     {
+      "id": "gastos-hipoteca-banco-mito",
+      "rank": 14,
+      "puntuacion": null,
+      "hora": "2026-12-26T10:00+01:00",
+      "titulo": "Gastos de hipoteca: qué paga el banco y qué pagas tú",
+      "descripcion": "Notaría, registro, gestoría, tasación y comisión de apertura: quién paga cada gasto.\n\n#shorts #hipoteca #gastos #notaria",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Gastos de hipoteca: qué paga el banco y qué pagas tú",
+       "descripcion": "Notaría, registro, gestoría, tasación y comisión de apertura: quién paga cada gasto.\n\n#shorts #hipoteca #gastos #notaria",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Notaría, registro, gestoría, tasación y comisión de apertura: quién paga cada gasto. #hipoteca #gastos #notaria #banco",
+       "comentario_fijado": null
+      },
+      "duracion_s": 58,
+      "archivo": "gastos-hipoteca-banco-mito.mp4",
+      "peso_mb": 15.2,
+      "caduca": "2027-01-24",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/gastos-hipoteca-banco-mito.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/gastos-hipoteca-banco-mito.jpg"
+     },
+     {
+      "id": "viudedad-pareja-hecho-requisitos-2026",
+      "rank": 15,
+      "puntuacion": null,
+      "hora": "2026-12-26T12:30+01:00",
+      "titulo": "Pareja de hecho: cuándo cobras la pensión de viudedad",
+      "descripcion": "Sin hijos comunes, 5 años y formalización previa. Con hijos comunes, 2 años.\n\n#shorts #viudedad #parejadehecho #pension",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Pareja de hecho: cuándo cobras la pensión de viudedad",
+       "descripcion": "Sin hijos comunes, 5 años y formalización previa. Con hijos comunes, 2 años.\n\n#shorts #viudedad #parejadehecho #pension",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Sin hijos comunes, 5 años y formalización previa. Con hijos comunes, 2 años. #viudedad #parejadehecho #pension #seguridadsocial",
+       "comentario_fijado": null
+      },
+      "duracion_s": 51,
+      "archivo": "viudedad-pareja-hecho-requisitos-2026.mp4",
+      "peso_mb": 12.7,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/viudedad-pareja-hecho-requisitos-2026.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/viudedad-pareja-hecho-requisitos-2026.jpg"
+     },
+     {
+      "id": "finiquito-indemnizacion-errores",
+      "rank": 16,
+      "puntuacion": null,
+      "hora": "2026-12-26T16:00+01:00",
+      "titulo": "4 errores con tu finiquito y tu indemnización",
+      "descripcion": "3.000 € de indemnización, finiquito y 20 días hábiles para impugnar el despido.\n\n#shorts #finiquito #despido #indemnizacion",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "4 errores con tu finiquito y tu indemnización",
+       "descripcion": "3.000 € de indemnización, finiquito y 20 días hábiles para impugnar el despido.\n\n#shorts #finiquito #despido #indemnizacion",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "3.000 € de indemnización, finiquito y 20 días hábiles para impugnar el despido. #finiquito #despido #indemnizacion #laboral",
+       "comentario_fijado": null
+      },
+      "duracion_s": 57,
+      "archivo": "finiquito-indemnizacion-errores.mp4",
+      "peso_mb": 14.4,
+      "caduca": "2027-01-24",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/finiquito-indemnizacion-errores.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/finiquito-indemnizacion-errores.jpg"
+     },
+     {
+      "id": "desistimiento-alquiler-indemnizacion-cero",
+      "rank": 17,
+      "puntuacion": null,
+      "hora": "2026-12-26T19:30+01:00",
+      "titulo": "Dejar el piso antes de tiempo: cuándo pagas 0 €",
+      "descripcion": "Nueva regla: tras seis meses y 30 días de aviso, 0 € de indemnización.\n\n#shorts #alquiler #lau #inquilinos",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Dejar el piso antes de tiempo: cuándo pagas 0 €",
+       "descripcion": "Nueva regla: tras seis meses y 30 días de aviso, 0 € de indemnización.\n\n#shorts #alquiler #lau #inquilinos",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Nueva regla: tras seis meses y 30 días de aviso, 0 € de indemnización. #alquiler #lau #inquilinos #vivienda",
+       "comentario_fijado": null
+      },
+      "duracion_s": 54,
+      "archivo": "desistimiento-alquiler-indemnizacion-cero.mp4",
+      "peso_mb": 13.2,
+      "caduca": "2027-01-24",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/desistimiento-alquiler-indemnizacion-cero.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/desistimiento-alquiler-indemnizacion-cero.jpg"
+     },
+     {
+      "id": "compra-piso-deudas-comunidad-certificado",
+      "rank": 18,
+      "puntuacion": null,
+      "hora": "2026-12-26T22:00+01:00",
+      "titulo": "Piso con deudas de comunidad: qué pedir antes de firmar",
+      "descripcion": "Cuotas impagadas que arrastra el piso, el caso catalán y el certificado clave.\n\n#shorts #piso #comunidad #certificado",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Piso con deudas de comunidad: qué pedir antes de firmar",
+       "descripcion": "Cuotas impagadas que arrastra el piso, el caso catalán y el certificado clave.\n\n#shorts #piso #comunidad #certificado",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Cuotas impagadas que arrastra el piso, el caso catalán y el certificado clave. #piso #comunidad #certificado #cataluna",
+       "comentario_fijado": null
+      },
+      "duracion_s": 58,
+      "archivo": "compra-piso-deudas-comunidad-certificado.mp4",
+      "peso_mb": 13.3,
+      "caduca": "2027-01-24",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/compra-piso-deudas-comunidad-certificado.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/compra-piso-deudas-comunidad-certificado.jpg"
+     }
+    ]
+   },
+   "historial": [
+    {
+     "fecha": "2026-12-05",
+     "titulo": "ITP para jóvenes 2027: de 6.000 a 16.000 € según tu comunidad",
+     "duracion_s": 835,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/W3WZ5SpkQgo/edit"
+    },
+    {
+     "fecha": "2026-12-04",
+     "titulo": "¿Burbuja en 2026? Un piso cuesta 8 años de renta (9,5 en 2007)",
+     "duracion_s": 713,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/Xvn921p8EbE/edit"
+    },
+    {
+     "fecha": "2026-12-03",
+     "titulo": "Aval ICO: no poner la entrada te cuesta 27.900 € más en intereses",
+     "duracion_s": 701,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/Jxsmn-Xn2hY/edit"
+    },
+    {
+     "fecha": "2026-12-02",
+     "titulo": "Pensiones 2027: subida del 3,5% y mínimas de hasta el 14,2%",
+     "duracion_s": 662,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/dJUihUvvZxA/edit"
+    },
+    {
+     "fecha": "2026-12-01",
+     "titulo": "Euríbor al 3,3%: cuánto sube tu hipoteca variable en diciembre",
+     "duracion_s": 603,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/qNohT00_htQ/edit"
+    }
+   ],
+   "flujo": "shorts",
+   "preparacion": [],
+   "temas": {
+    "fecha": "2026-12-23",
+    "items": [
+     {
+      "tema": "Resolución de 17 de diciembre de 2026, del Banco de España, por la que se publican determinados tipos de interés oficiales de referencia del mercado hipotecario.",
+      "puntos": 8,
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26571",
+      "motivos": [
+       "sumario oficial reciente"
+      ]
+     },
+     {
+      "tema": "El Gobierno prorroga hasta el 31 de enero el escudo social frente al contexto internacional inflacionista",
+      "puntos": 7,
+      "fuente": "La Moncloa",
+      "url": "https://www.lamoncloa.gob.es/consejodeministros/resumenes/Paginas/2026/211226-rueda-prensa-ministros.aspx?qfr=1",
+      "motivos": [
+       "noticia oficial del 2026-12-21"
+      ]
+     },
+     {
+      "tema": "Amortizar hipoteca: diferencia entre reducir cuota y reducir plazo",
+      "puntos": 7,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de temporada"
+      ]
+     },
+     {
+      "tema": "Bono social eléctrico: quién tiene derecho y cómo se solicita",
+      "puntos": 7,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de temporada"
+      ]
+     },
+     {
+      "tema": "Qué comisión puede cobrar el banco por amortizar la hipoteca antes de tiempo",
+      "puntos": 7,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de temporada"
+      ]
+     },
+     {
+      "tema": "Qué gestiones conviene cerrar antes del 31 de diciembre para la próxima Renta",
+      "puntos": 7,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de temporada"
+      ]
+     },
+     {
+      "tema": "Devolver un regalo o una compra: cuándo obliga la ley y cuándo depende de la tienda",
+      "puntos": 7,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de temporada"
+      ]
+     },
+     {
+      "tema": "Qué parte de un premio de la Lotería se queda Hacienda y cómo se reparte un décimo compartido",
+      "puntos": 7,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de temporada"
+      ]
+     },
+     {
+      "tema": "Por qué cambia la nómina de enero: retenciones y cotizaciones",
+      "puntos": 7,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de temporada"
+      ]
+     },
+     {
+      "tema": "El indicador del BCE de seguimiento de los salarios se sitúa en el 2,7 % en 2027",
+      "puntos": 6,
+      "fuente": "Banco de España",
+      "url": "https://www.bde.es/wbe/es/noticias-eventos/actualidad-bce/notas-prensa-bce/ecb-wage-tracker-at-27-in-2027.html",
+      "motivos": [
+       "noticia oficial del 2026-12-18"
+      ]
+     },
+     {
+      "tema": "Tabla de Pensiones",
+      "puntos": 6,
+      "fuente": "INE",
+      "url": "https://www.ine.es/dyngs/Prensa/TP2024.htm",
+      "motivos": [
+       "noticia oficial del 2026-12-22"
+      ]
+     },
+     {
+      "tema": "Calendario del contribuyente 2027",
+      "puntos": 5,
+      "fuente": "Agencia Tributaria",
+      "url": "https://sede.agenciatributaria.gob.es/Sede/calendario-contribuyente.html",
+      "motivos": [
+       "noticia oficial del 2026-12-16"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
