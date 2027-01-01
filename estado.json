@@ -1,0 +1,1382 @@
+{
+ "version": 1,
+ "actualizado": "2027-01-01T20:10:06+01:00",
+ "pc": {
+  "en_linea": true,
+  "bateria": 96,
+  "enchufado": true
+ },
+ "canales": [
+  {
+   "id": "economia-personal",
+   "nombre": "Euros Claros",
+   "color": "#FFFFFF",
+   "activo": true,
+   "ejecucion": {
+    "fecha_video": "2027-01-01",
+    "tema": "¿Cuándo prescribe una deuda de 2.000 € sin reclamar?",
+    "estado": "hecho",
+    "inicio": "2027-01-01T18:44:06+00:00",
+    "fin": "2027-01-01T19:09:55+00:00",
+    "eta_fin": null,
+    "mensaje": null,
+    "agentes": [
+     {
+      "id": "tendencias",
+      "nombre": "Buscador",
+      "rol": "Reúne temas del BOE y webs oficiales",
+      "estado": "hecho",
+      "detalle": "Cuántos años pueden reclamarte una deuda antes de que prescriba",
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 20,
+      "progreso": null
+     },
+     {
+      "id": "investigador",
+      "nombre": "Codex investiga",
+      "rol": "Busca los datos en la fuente oficial",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": "2027-01-01T18:44:06+00:00",
+      "fin": "2027-01-01T18:45:13+00:00",
+      "estimado_s": 94,
+      "progreso": null
+     },
+     {
+      "id": "guionista",
+      "nombre": "Codex escribe",
+      "rol": "Guion, ganchos y pregunta final",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": "2027-01-01T19:00:52+00:00",
+      "fin": "2027-01-01T19:01:23+00:00",
+      "estimado_s": 47,
+      "progreso": null
+     },
+     {
+      "id": "revisor",
+      "nombre": "Claude revisa",
+      "rol": "Contrasta el guion con las fuentes",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": "2027-01-01T19:01:23+00:00",
+      "fin": "2027-01-01T19:02:49+00:00",
+      "estimado_s": 81,
+      "progreso": null
+     },
+     {
+      "id": "locutor",
+      "nombre": "Locutor",
+      "rol": "Pone la voz",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 216,
+      "progreso": null
+     },
+     {
+      "id": "subtitulos",
+      "nombre": "Subtítulos",
+      "rol": "Sincroniza cada palabra",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 28,
+      "progreso": null
+     },
+     {
+      "id": "montador",
+      "nombre": "Montador",
+      "rol": "Monta el vídeo vertical",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 119,
+      "progreso": null
+     },
+     {
+      "id": "calidad",
+      "nombre": "Calidad",
+      "rol": "Comprueba imagen, sonido y duración",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 14,
+      "progreso": null
+     },
+     {
+      "id": "publicador",
+      "nombre": "Entrega",
+      "rol": "Deja el Short listo con su hora",
+      "estado": "hecho",
+      "detalle": null,
+      "inicio": null,
+      "fin": null,
+      "estimado_s": 5,
+      "progreso": null
+     }
+    ]
+   },
+   "video": null,
+   "shorts": {
+    "fecha_video": null,
+    "items": [
+     {
+      "id": "cargo-tarjeta-no-autorizado-errores",
+      "rank": 1,
+      "puntuacion": null,
+      "hora": "2026-12-25T22:00+01:00",
+      "titulo": "Compra con tarjeta robada: cuánto recuperas y cuándo no",
+      "descripcion": "Cargo no autorizado: qué hacer, cuándo te devuelven el dinero y cuándo pierdes más.\n\n#shorts #tarjeta #fraude #banco",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Compra con tarjeta robada: cuánto recuperas y cuándo no",
+       "descripcion": "Cargo no autorizado: qué hacer, cuándo te devuelven el dinero y cuándo pierdes más.\n\n#shorts #tarjeta #fraude #banco",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Cargo no autorizado: qué hacer, cuándo te devuelven el dinero y cuándo pierdes más. #tarjeta #fraude #banco #reclamar",
+       "comentario_fijado": null
+      },
+      "duracion_s": 56,
+      "archivo": "cargo-tarjeta-no-autorizado-errores.mp4",
+      "peso_mb": 13.2,
+      "caduca": "2027-01-23",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/cargo-tarjeta-no-autorizado-errores.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-25/cargo-tarjeta-no-autorizado-errores.jpg"
+     },
+     {
+      "id": "gastos-hipoteca-banco-mito",
+      "rank": 2,
+      "puntuacion": null,
+      "hora": "2026-12-26T10:00+01:00",
+      "titulo": "Gastos de hipoteca: qué paga el banco y qué pagas tú",
+      "descripcion": "Notaría, registro, gestoría, tasación y comisión de apertura: quién paga cada gasto.\n\n#shorts #hipoteca #gastos #notaria",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Gastos de hipoteca: qué paga el banco y qué pagas tú",
+       "descripcion": "Notaría, registro, gestoría, tasación y comisión de apertura: quién paga cada gasto.\n\n#shorts #hipoteca #gastos #notaria",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Notaría, registro, gestoría, tasación y comisión de apertura: quién paga cada gasto. #hipoteca #gastos #notaria #banco",
+       "comentario_fijado": null
+      },
+      "duracion_s": 58,
+      "archivo": "gastos-hipoteca-banco-mito.mp4",
+      "peso_mb": 15.2,
+      "caduca": "2027-01-24",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/gastos-hipoteca-banco-mito.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/gastos-hipoteca-banco-mito.jpg"
+     },
+     {
+      "id": "viudedad-pareja-hecho-requisitos-2026",
+      "rank": 3,
+      "puntuacion": null,
+      "hora": "2026-12-26T12:30+01:00",
+      "titulo": "Pareja de hecho: cuándo cobras la pensión de viudedad",
+      "descripcion": "Sin hijos comunes, 5 años y formalización previa. Con hijos comunes, 2 años.\n\n#shorts #viudedad #parejadehecho #pension",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Pareja de hecho: cuándo cobras la pensión de viudedad",
+       "descripcion": "Sin hijos comunes, 5 años y formalización previa. Con hijos comunes, 2 años.\n\n#shorts #viudedad #parejadehecho #pension",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Sin hijos comunes, 5 años y formalización previa. Con hijos comunes, 2 años. #viudedad #parejadehecho #pension #seguridadsocial",
+       "comentario_fijado": null
+      },
+      "duracion_s": 51,
+      "archivo": "viudedad-pareja-hecho-requisitos-2026.mp4",
+      "peso_mb": 12.7,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/viudedad-pareja-hecho-requisitos-2026.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/viudedad-pareja-hecho-requisitos-2026.jpg"
+     },
+     {
+      "id": "finiquito-indemnizacion-errores",
+      "rank": 4,
+      "puntuacion": null,
+      "hora": "2026-12-26T16:00+01:00",
+      "titulo": "4 errores con tu finiquito y tu indemnización",
+      "descripcion": "3.000 € de indemnización, finiquito y 20 días hábiles para impugnar el despido.\n\n#shorts #finiquito #despido #indemnizacion",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "4 errores con tu finiquito y tu indemnización",
+       "descripcion": "3.000 € de indemnización, finiquito y 20 días hábiles para impugnar el despido.\n\n#shorts #finiquito #despido #indemnizacion",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "3.000 € de indemnización, finiquito y 20 días hábiles para impugnar el despido. #finiquito #despido #indemnizacion #laboral",
+       "comentario_fijado": null
+      },
+      "duracion_s": 57,
+      "archivo": "finiquito-indemnizacion-errores.mp4",
+      "peso_mb": 14.4,
+      "caduca": "2027-01-24",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/finiquito-indemnizacion-errores.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/finiquito-indemnizacion-errores.jpg"
+     },
+     {
+      "id": "desistimiento-alquiler-indemnizacion-cero",
+      "rank": 5,
+      "puntuacion": null,
+      "hora": "2026-12-26T19:30+01:00",
+      "titulo": "Dejar el piso antes de tiempo: cuándo pagas 0 €",
+      "descripcion": "Nueva regla: tras seis meses y 30 días de aviso, 0 € de indemnización.\n\n#shorts #alquiler #lau #inquilinos",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Dejar el piso antes de tiempo: cuándo pagas 0 €",
+       "descripcion": "Nueva regla: tras seis meses y 30 días de aviso, 0 € de indemnización.\n\n#shorts #alquiler #lau #inquilinos",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Nueva regla: tras seis meses y 30 días de aviso, 0 € de indemnización. #alquiler #lau #inquilinos #vivienda",
+       "comentario_fijado": null
+      },
+      "duracion_s": 54,
+      "archivo": "desistimiento-alquiler-indemnizacion-cero.mp4",
+      "peso_mb": 13.2,
+      "caduca": "2027-01-24",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/desistimiento-alquiler-indemnizacion-cero.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/desistimiento-alquiler-indemnizacion-cero.jpg"
+     },
+     {
+      "id": "compra-piso-deudas-comunidad-certificado",
+      "rank": 6,
+      "puntuacion": null,
+      "hora": "2026-12-26T22:00+01:00",
+      "titulo": "Piso con deudas de comunidad: qué pedir antes de firmar",
+      "descripcion": "Cuotas impagadas que arrastra el piso, el caso catalán y el certificado clave.\n\n#shorts #piso #comunidad #certificado",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Piso con deudas de comunidad: qué pedir antes de firmar",
+       "descripcion": "Cuotas impagadas que arrastra el piso, el caso catalán y el certificado clave.\n\n#shorts #piso #comunidad #certificado",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Cuotas impagadas que arrastra el piso, el caso catalán y el certificado clave. #piso #comunidad #certificado #cataluna",
+       "comentario_fijado": null
+      },
+      "duracion_s": 58,
+      "archivo": "compra-piso-deudas-comunidad-certificado.mp4",
+      "peso_mb": 13.3,
+      "caduca": "2027-01-24",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/compra-piso-deudas-comunidad-certificado.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-26/compra-piso-deudas-comunidad-certificado.jpg"
+     },
+     {
+      "id": "jubilacion-anticipada-voluntaria-recorte",
+      "rank": 7,
+      "puntuacion": null,
+      "hora": "2026-12-27T10:00+01:00",
+      "titulo": "Jubilación anticipada voluntaria: recorte y requisitos",
+      "descripcion": "Ejemplo: pensión de 2.000 €, 37 años cotizados y 24 meses antes: 1.580 € brutos.\n\n#shorts #jubilacion #pensiones #seguridadsocial",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Jubilación anticipada voluntaria: recorte y requisitos",
+       "descripcion": "Ejemplo: pensión de 2.000 €, 37 años cotizados y 24 meses antes: 1.580 € brutos.\n\n#shorts #jubilacion #pensiones #seguridadsocial",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Ejemplo: pensión de 2.000 €, 37 años cotizados y 24 meses antes: 1.580 € brutos. #jubilacion #pensiones #seguridadsocial #anticipada",
+       "comentario_fijado": null
+      },
+      "duracion_s": 60,
+      "archivo": "jubilacion-anticipada-voluntaria-recorte.mp4",
+      "peso_mb": 15.3,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/jubilacion-anticipada-voluntaria-recorte.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/jubilacion-anticipada-voluntaria-recorte.jpg"
+     },
+     {
+      "id": "paro-bajada-dia-181",
+      "rank": 8,
+      "puntuacion": null,
+      "hora": "2026-12-27T12:30+01:00",
+      "titulo": "Paro: cuánto baja el día 181 y cómo llegar a ese tramo",
+      "descripcion": "Del 70 % al 60 % desde el día 181, un ejemplo con 1.500 € y el salto de 719 a 720 días.\n\n#shorts #paro #desempleo #prestacion",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Paro: cuánto baja el día 181 y cómo llegar a ese tramo",
+       "descripcion": "Del 70 % al 60 % desde el día 181, un ejemplo con 1.500 € y el salto de 719 a 720 días.\n\n#shorts #paro #desempleo #prestacion",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Del 70 % al 60 % desde el día 181, un ejemplo con 1.500 € y el salto de 719 a 720 días. #paro #desempleo #prestacion #cotizacion",
+       "comentario_fijado": null
+      },
+      "duracion_s": 60,
+      "archivo": "paro-bajada-dia-181.mp4",
+      "peso_mb": 14.8,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/paro-bajada-dia-181.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/paro-bajada-dia-181.jpg"
+     },
+     {
+      "id": "reparacion-urgente-alquiler-quien-paga",
+      "rank": 9,
+      "puntuacion": null,
+      "hora": "2026-12-27T16:00+01:00",
+      "titulo": "Reparación urgente en alquiler: ¿quién paga los 300 €?",
+      "descripcion": "Quién paga cada avería del piso de alquiler y cómo reclamar una reparación urgente.\n\n#shorts #alquiler #casero #averias",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Reparación urgente en alquiler: ¿quién paga los 300 €?",
+       "descripcion": "Quién paga cada avería del piso de alquiler y cómo reclamar una reparación urgente.\n\n#shorts #alquiler #casero #averias",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Quién paga cada avería del piso de alquiler y cómo reclamar una reparación urgente. #alquiler #casero #averias #lau",
+       "comentario_fijado": null
+      },
+      "duracion_s": 51,
+      "archivo": "reparacion-urgente-alquiler-quien-paga.mp4",
+      "peso_mb": 11.8,
+      "caduca": "2027-01-25",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/reparacion-urgente-alquiler-quien-paga.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/reparacion-urgente-alquiler-quien-paga.jpg"
+     },
+     {
+      "id": "plusvalia-municipal-venta-perdidas",
+      "rank": 10,
+      "puntuacion": null,
+      "hora": "2026-12-27T19:30+01:00",
+      "titulo": "Plusvalía municipal: vender con pérdidas no basta",
+      "descripcion": "Plusvalía municipal al vender tu piso con pérdidas o ganancia. Régimen común, no foral.\n\n#shorts #plusvalia #vivienda #impuestos",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Plusvalía municipal: vender con pérdidas no basta",
+       "descripcion": "Plusvalía municipal al vender tu piso con pérdidas o ganancia. Régimen común, no foral.\n\n#shorts #plusvalia #vivienda #impuestos",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Plusvalía municipal al vender tu piso con pérdidas o ganancia. Régimen común, no foral. #plusvalia #vivienda #impuestos #ayuntamiento",
+       "comentario_fijado": null
+      },
+      "duracion_s": 50,
+      "archivo": "plusvalia-municipal-venta-perdidas.mp4",
+      "peso_mb": 13.5,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/plusvalia-municipal-venta-perdidas.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/plusvalia-municipal-venta-perdidas.jpg"
+     },
+     {
+      "id": "reinversion-vivienda-habitual-parcial",
+      "rank": 11,
+      "puntuacion": null,
+      "hora": "2026-12-27T22:00+01:00",
+      "titulo": "Vivienda habitual: cuánto reinvertir para eximir la ganancia",
+      "descripcion": "Ejemplo de reinversión parcial, préstamo pendiente y plazos en el IRPF.\n\n#shorts #irpf #vivienda #reinversion",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Vivienda habitual: cuánto reinvertir para eximir la ganancia",
+       "descripcion": "Ejemplo de reinversión parcial, préstamo pendiente y plazos en el IRPF.\n\n#shorts #irpf #vivienda #reinversion",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Ejemplo de reinversión parcial, préstamo pendiente y plazos en el IRPF. #irpf #vivienda #reinversion #hacienda",
+       "comentario_fijado": null
+      },
+      "duracion_s": 51,
+      "archivo": "reinversion-vivienda-habitual-parcial.mp4",
+      "peso_mb": 11.6,
+      "caduca": "2027-01-25",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/reinversion-vivienda-habitual-parcial.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-27/reinversion-vivienda-habitual-parcial.jpg"
+     },
+     {
+      "id": "alquiler-un-ano-cinco-siete-anos",
+      "rank": 12,
+      "puntuacion": null,
+      "hora": "2026-12-28T08:30+01:00",
+      "titulo": "Alquiler de un año: cuánto puedes quedarte y cuándo avisar",
+      "descripcion": "Duración mínima, preavisos y cuándo puede el dueño recuperar el piso, según la LAU.\n\n#shorts #alquiler #inquilino #lau",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Alquiler de un año: cuánto puedes quedarte y cuándo avisar",
+       "descripcion": "Duración mínima, preavisos y cuándo puede el dueño recuperar el piso, según la LAU.\n\n#shorts #alquiler #inquilino #lau",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Duración mínima, preavisos y cuándo puede el dueño recuperar el piso, según la LAU. #alquiler #inquilino #lau #vivienda",
+       "comentario_fijado": null
+      },
+      "duracion_s": 56,
+      "archivo": "alquiler-un-ano-cinco-siete-anos.mp4",
+      "peso_mb": 13.9,
+      "caduca": "2027-01-26",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-28/alquiler-un-ano-cinco-siete-anos.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-28/alquiler-un-ano-cinco-siete-anos.jpg"
+     },
+     {
+      "id": "ibi-vender-julio-ano-entero",
+      "rank": 13,
+      "puntuacion": null,
+      "hora": "2026-12-28T11:30+01:00",
+      "titulo": "IBI al vender en julio: ¿quién paga el año entero?",
+      "descripcion": "El IBI nace el 1 de enero. Por regla general, el dueño de ese día paga el año entero.\n\n#shorts #ibi #vivienda #impuestos",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "IBI al vender en julio: ¿quién paga el año entero?",
+       "descripcion": "El IBI nace el 1 de enero. Por regla general, el dueño de ese día paga el año entero.\n\n#shorts #ibi #vivienda #impuestos",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "El IBI nace el 1 de enero. Por regla general, el dueño de ese día paga el año entero. #ibi #vivienda #impuestos #compraventa",
+       "comentario_fijado": null
+      },
+      "duracion_s": 49,
+      "archivo": "ibi-vender-julio-ano-entero.mp4",
+      "peso_mb": 14.2,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-28/ibi-vender-julio-ano-entero.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-28/ibi-vender-julio-ano-entero.jpg"
+     },
+     {
+      "id": "cambiar-banco-traslado-recibos-fecha",
+      "rank": 14,
+      "puntuacion": null,
+      "hora": "2026-12-28T14:30+01:00",
+      "titulo": "Cambiar de banco gratis sin ir recibo a recibo",
+      "descripcion": "Traslado de cuenta gratis: qué recibos pasas, quién avisa y qué fecha elegir.\n\n#shorts #banco #traslado #recibos",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Cambiar de banco gratis sin ir recibo a recibo",
+       "descripcion": "Traslado de cuenta gratis: qué recibos pasas, quién avisa y qué fecha elegir.\n\n#shorts #banco #traslado #recibos",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Traslado de cuenta gratis: qué recibos pasas, quién avisa y qué fecha elegir. #banco #traslado #recibos #cuenta",
+       "comentario_fijado": null
+      },
+      "duracion_s": 52,
+      "archivo": "cambiar-banco-traslado-recibos-fecha.mp4",
+      "peso_mb": 13.1,
+      "caduca": "2027-01-26",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-28/cambiar-banco-traslado-recibos-fecha.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-28/cambiar-banco-traslado-recibos-fecha.jpg"
+     },
+     {
+      "id": "comision-amortizacion-anticipada-hipoteca",
+      "rank": 15,
+      "puntuacion": null,
+      "hora": "2026-12-28T19:30+01:00",
+      "titulo": "Amortizar hipoteca: comisión de 200 € o de 0 €",
+      "descripcion": "Comisión máxima al amortizar hipoteca fija o variable firmada desde el 16/06/2019\n\n#shorts #hipoteca #amortizar #comision",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Amortizar hipoteca: comisión de 200 € o de 0 €",
+       "descripcion": "Comisión máxima al amortizar hipoteca fija o variable firmada desde el 16/06/2019\n\n#shorts #hipoteca #amortizar #comision",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Comisión máxima al amortizar hipoteca fija o variable firmada desde el 16/06/2019 #hipoteca #amortizar #comision #banco",
+       "comentario_fijado": null
+      },
+      "duracion_s": 59,
+      "archivo": "comision-amortizacion-anticipada-hipoteca.mp4",
+      "peso_mb": 13.3,
+      "caduca": "2027-01-26",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-28/comision-amortizacion-anticipada-hipoteca.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-28/comision-amortizacion-anticipada-hipoteca.jpg"
+     },
+     {
+      "id": "lagunas-cotizacion-pension-2026",
+      "rank": 16,
+      "puntuacion": null,
+      "hora": "2026-12-28T22:00+01:00",
+      "titulo": "Un año sin cotizar: cuánto puede bajar tu pensión",
+      "descripcion": "Ejemplo 2026: cómo rellena la Seguridad Social los meses sin cotizar y qué te cuesta.\n\n#shorts #pension #lagunas #cotizar",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Un año sin cotizar: cuánto puede bajar tu pensión",
+       "descripcion": "Ejemplo 2026: cómo rellena la Seguridad Social los meses sin cotizar y qué te cuesta.\n\n#shorts #pension #lagunas #cotizar",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Ejemplo 2026: cómo rellena la Seguridad Social los meses sin cotizar y qué te cuesta. #pension #lagunas #cotizar #jubilacion",
+       "comentario_fijado": null
+      },
+      "duracion_s": 55,
+      "archivo": "lagunas-cotizacion-pension-2026.mp4",
+      "peso_mb": 13.6,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-28/lagunas-cotizacion-pension-2026.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-28/lagunas-cotizacion-pension-2026.jpg"
+     },
+     {
+      "id": "cuenta-basica-gratuidad-hay-que-pedirla",
+      "rank": 17,
+      "puntuacion": null,
+      "hora": "2026-12-29T08:30+01:00",
+      "titulo": "Cuenta de pago básica: la gratuidad hay que pedirla",
+      "descripcion": "La cuenta de pago básica puede ser gratis si cumples los requisitos y lo pides.\n\n#shorts #banco #comisiones #cuenta",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Cuenta de pago básica: la gratuidad hay que pedirla",
+       "descripcion": "La cuenta de pago básica puede ser gratis si cumples los requisitos y lo pides.\n\n#shorts #banco #comisiones #cuenta",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "La cuenta de pago básica puede ser gratis si cumples los requisitos y lo pides. #banco #comisiones #cuenta #ahorro",
+       "comentario_fijado": null
+      },
+      "duracion_s": 49,
+      "archivo": "cuenta-basica-gratuidad-hay-que-pedirla.mp4",
+      "peso_mb": 45.1,
+      "caduca": "2027-01-27",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-29/cuenta-basica-gratuidad-hay-que-pedirla.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-29/cuenta-basica-gratuidad-hay-que-pedirla.jpg"
+     },
+     {
+      "id": "nota-simple-arras-senal-laura",
+      "rank": 18,
+      "puntuacion": null,
+      "hora": "2026-12-29T11:30+01:00",
+      "titulo": "Nota simple y arras: qué mirar antes de pagar la señal",
+      "descripcion": "Titulares, hipoteca y arras penitenciales: qué mirar antes de pagar la señal. España, Código Civil común.\n\n#shorts #notasimple #arras #vivienda",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Nota simple y arras: qué mirar antes de pagar la señal",
+       "descripcion": "Titulares, hipoteca y arras penitenciales: qué mirar antes de pagar la señal. España, Código Civil común.\n\n#shorts #notasimple #arras #vivienda",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Titulares, hipoteca y arras penitenciales: qué mirar antes de pagar la señal. España, Código Civil común. #notasimple #arras #vivienda #piso",
+       "comentario_fijado": null
+      },
+      "duracion_s": 51,
+      "archivo": "nota-simple-arras-senal-laura.mp4",
+      "peso_mb": 44.4,
+      "caduca": "2027-01-27",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-29/nota-simple-arras-senal-laura.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-29/nota-simple-arras-senal-laura.jpg"
+     },
+     {
+      "id": "subida-alquiler-sin-clausula",
+      "rank": 19,
+      "puntuacion": null,
+      "hora": "2026-12-29T14:30+01:00",
+      "titulo": "¿Te pueden subir el alquiler si tu contrato no lo dice?",
+      "descripcion": "Sin cláusula, la subida anual por actualizar es de 0 € en vivienda habitual libre.\n\n#shorts #alquiler #casero #contrato",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "¿Te pueden subir el alquiler si tu contrato no lo dice?",
+       "descripcion": "Sin cláusula, la subida anual por actualizar es de 0 € en vivienda habitual libre.\n\n#shorts #alquiler #casero #contrato",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Sin cláusula, la subida anual por actualizar es de 0 € en vivienda habitual libre. #alquiler #casero #contrato #vivienda",
+       "comentario_fijado": null
+      },
+      "duracion_s": 55,
+      "archivo": "subida-alquiler-sin-clausula.mp4",
+      "peso_mb": 49.2,
+      "caduca": "2027-01-15",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-29/subida-alquiler-sin-clausula.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-29/subida-alquiler-sin-clausula.jpg"
+     },
+     {
+      "id": "hipoteca-tin-tae-comision-apertura",
+      "rank": 20,
+      "puntuacion": null,
+      "hora": "2026-12-29T19:30+01:00",
+      "titulo": "Hipoteca al 3 % o al 3,10 %: la más barata no era",
+      "descripcion": "Ejemplo ficticio: menos cuota y 445 € más en diez años. Mira la TAE.\n\n#shorts #hipoteca #tae #tin",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Hipoteca al 3 % o al 3,10 %: la más barata no era",
+       "descripcion": "Ejemplo ficticio: menos cuota y 445 € más en diez años. Mira la TAE.\n\n#shorts #hipoteca #tae #tin",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Ejemplo ficticio: menos cuota y 445 € más en diez años. Mira la TAE. #hipoteca #tae #tin #banco",
+       "comentario_fijado": null
+      },
+      "duracion_s": 52,
+      "archivo": "hipoteca-tin-tae-comision-apertura.mp4",
+      "peso_mb": 46.5,
+      "caduca": "2027-01-27",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-29/hipoteca-tin-tae-comision-apertura.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-29/hipoteca-tin-tae-comision-apertura.jpg"
+     },
+     {
+      "id": "piso-usado-madrid-impuesto-valor-referencia",
+      "rank": 21,
+      "puntuacion": null,
+      "hora": "2026-12-29T22:00+01:00",
+      "titulo": "Piso usado en Madrid: el impuesto que no cuadra",
+      "descripcion": "Madrid, compra a un particular: sin bonificaciones, el 6 % puede ir sobre el valor de referencia.\n\n#shorts #piso #impuestos #madrid",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Piso usado en Madrid: el impuesto que no cuadra",
+       "descripcion": "Madrid, compra a un particular: sin bonificaciones, el 6 % puede ir sobre el valor de referencia.\n\n#shorts #piso #impuestos #madrid",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Madrid, compra a un particular: sin bonificaciones, el 6 % puede ir sobre el valor de referencia. #piso #impuestos #madrid #hipoteca",
+       "comentario_fijado": null
+      },
+      "duracion_s": 51,
+      "archivo": "piso-usado-madrid-impuesto-valor-referencia.mp4",
+      "peso_mb": 44.4,
+      "caduca": "2027-01-27",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-29/piso-usado-madrid-impuesto-valor-referencia.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-29/piso-usado-madrid-impuesto-valor-referencia.jpg"
+     },
+     {
+      "id": "hipoteca-fija-comision-tras-tres-anos",
+      "rank": 22,
+      "puntuacion": null,
+      "hora": "2026-12-30T08:30+01:00",
+      "titulo": "De hipoteca variable a fija, ¿cuándo pagas 0 € de comisión?",
+      "descripcion": "Tras tres años, al pasar de variable a fija pagas 0 € por adelantar el pago. Puede haber otros gastos.\n\n#shorts #hipoteca #fija #variable",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "De hipoteca variable a fija, ¿cuándo pagas 0 € de comisión?",
+       "descripcion": "Tras tres años, al pasar de variable a fija pagas 0 € por adelantar el pago. Puede haber otros gastos.\n\n#shorts #hipoteca #fija #variable",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Tras tres años, al pasar de variable a fija pagas 0 € por adelantar el pago. Puede haber otros gastos. #hipoteca #fija #variable #comisiones",
+       "comentario_fijado": null
+      },
+      "duracion_s": 51,
+      "archivo": "hipoteca-fija-comision-tras-tres-anos.mp4",
+      "peso_mb": 42.3,
+      "caduca": "2027-01-28",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-30/hipoteca-fija-comision-tras-tres-anos.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-30/hipoteca-fija-comision-tras-tres-anos.jpg"
+     },
+     {
+      "id": "mordisco-subida-pension-2027",
+      "rank": 23,
+      "puntuacion": null,
+      "hora": "2026-12-30T08:30+01:00",
+      "titulo": "Cuánto puede retenerte Hacienda de tu subida de pensión 2027",
+      "descripcion": "De 49 € de subida pueden llegarte 28. ¿Cuánto más te retienen a ti?\n\n#shorts #pensiones #jubilación #irpf",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Cuánto puede retenerte Hacienda de tu subida de pensión 2027",
+       "descripcion": "De 49 € de subida pueden llegarte 28. ¿Cuánto más te retienen a ti?\n\n#shorts #pensiones #jubilación #irpf",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "De 49 € de subida pueden llegarte 28. ¿Cuánto más te retienen a ti? #pensiones #jubilación #irpf #hacienda",
+       "comentario_fijado": null
+      },
+      "duracion_s": 38,
+      "archivo": "mordisco-subida-pension-2027.mp4",
+      "peso_mb": 12.1,
+      "caduca": "2027-01-15",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/mordisco-subida-pension-2027.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/mordisco-subida-pension-2027.jpg"
+     },
+     {
+      "id": "vender-piso-certificado-energetico-por-duplicado",
+      "rank": 24,
+      "puntuacion": null,
+      "hora": "2026-12-30T11:30+01:00",
+      "titulo": "Dani casi paga 120 € por un certificado que aún le vale",
+      "descripcion": "Antes de vender tu piso, mira cuándo caduca tu certificado energético.\n\n#shorts #vivienda #energia #certificado",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Dani casi paga 120 € por un certificado que aún le vale",
+       "descripcion": "Antes de vender tu piso, mira cuándo caduca tu certificado energético.\n\n#shorts #vivienda #energia #certificado",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Antes de vender tu piso, mira cuándo caduca tu certificado energético. #vivienda #energia #certificado #ventadepiso",
+       "comentario_fijado": null
+      },
+      "duracion_s": 46,
+      "archivo": "vender-piso-certificado-energetico-por-duplicado.mp4",
+      "peso_mb": 41.7,
+      "caduca": "2027-01-28",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-30/vender-piso-certificado-energetico-por-duplicado.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-30/vender-piso-certificado-energetico-por-duplicado.jpg"
+     },
+     {
+      "id": "busca-tu-pension-neta-2027",
+      "rank": 25,
+      "puntuacion": null,
+      "hora": "2026-12-30T11:30+01:00",
+      "titulo": "Pensión neta en 2027: busca cuánto te llega por paga",
+      "descripcion": "Estima tu pensión neta por paga en 2027.\n\n#shorts #PensiónNeta #IRPF #Jubilación",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Pensión neta en 2027: busca cuánto te llega por paga",
+       "descripcion": "Estima tu pensión neta por paga en 2027.\n\n#shorts #PensiónNeta #IRPF #Jubilación",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Estima tu pensión neta por paga en 2027. #PensiónNeta #IRPF #Jubilación #Pensiones2027",
+       "comentario_fijado": null
+      },
+      "duracion_s": 29,
+      "archivo": "busca-tu-pension-neta-2027.mp4",
+      "peso_mb": 6.3,
+      "caduca": "2027-01-15",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/busca-tu-pension-neta-2027.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/busca-tu-pension-neta-2027.jpg"
+     },
+     {
+      "id": "hipoteca-pagar-dos-veces-la-tasacion",
+      "rank": 26,
+      "puntuacion": null,
+      "hora": "2026-12-30T14:30+01:00",
+      "titulo": "¿Cambias de banco y vuelves a pagar la tasación?",
+      "descripcion": "Puedes llevar la misma tasación a varios bancos. Caduca a los seis meses de emitirse el informe.\n\n#shorts #hipoteca #tasacion #bancos",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "¿Cambias de banco y vuelves a pagar la tasación?",
+       "descripcion": "Puedes llevar la misma tasación a varios bancos. Caduca a los seis meses de emitirse el informe.\n\n#shorts #hipoteca #tasacion #bancos",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Puedes llevar la misma tasación a varios bancos. Caduca a los seis meses de emitirse el informe. #hipoteca #tasacion #bancos #vivienda",
+       "comentario_fijado": null
+      },
+      "duracion_s": 45,
+      "archivo": "hipoteca-pagar-dos-veces-la-tasacion.mp4",
+      "peso_mb": 40.8,
+      "caduca": "2027-01-28",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-30/hipoteca-pagar-dos-veces-la-tasacion.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-30/hipoteca-pagar-dos-veces-la-tasacion.jpg"
+     },
+     {
+      "id": "nomina-2027-del-coste-de-empresa-a-tu-cuenta",
+      "rank": 27,
+      "puntuacion": null,
+      "hora": "2026-12-30T14:30+01:00",
+      "titulo": "Nómina 2027: con 2.000 € brutos te llegarían 1.600 €",
+      "descripcion": "Simulación de 2027 con 2.000 € brutos en 12 pagas, sin incluir la prima por accidentes.\n\n#shorts #Nómina #IRPF #SeguridadSocial",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Nómina 2027: con 2.000 € brutos te llegarían 1.600 €",
+       "descripcion": "Simulación de 2027 con 2.000 € brutos en 12 pagas, sin incluir la prima por accidentes.\n\n#shorts #Nómina #IRPF #SeguridadSocial",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Simulación de 2027 con 2.000 € brutos en 12 pagas, sin incluir la prima por accidentes. #Nómina #IRPF #SeguridadSocial #SueldoNeto",
+       "comentario_fijado": null
+      },
+      "duracion_s": 38,
+      "archivo": "nomina-2027-del-coste-de-empresa-a-tu-cuenta.mp4",
+      "peso_mb": 11.0,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/nomina-2027-del-coste-de-empresa-a-tu-cuenta.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/nomina-2027-del-coste-de-empresa-a-tu-cuenta.jpg"
+     },
+     {
+      "id": "nomina-enero-2027-dani-cobra-40-euros-menos",
+      "rank": 28,
+      "puntuacion": null,
+      "hora": "2026-12-30T19:30+01:00",
+      "titulo": "Dani cobra unos 40 € menos en enero con el mismo sueldo",
+      "descripcion": "El IRPF de Dani pasa del 12 % al 14 %. Entró en febrero. En Navarra y el País Vasco rigen normas propias.\n\n#shorts #nomina #irpf #sueldo",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Dani cobra unos 40 € menos en enero con el mismo sueldo",
+       "descripcion": "El IRPF de Dani pasa del 12 % al 14 %. Entró en febrero. En Navarra y el País Vasco rigen normas propias.\n\n#shorts #nomina #irpf #sueldo",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "El IRPF de Dani pasa del 12 % al 14 %. Entró en febrero. En Navarra y el País Vasco rigen normas propias. #nomina #irpf #sueldo #enero",
+       "comentario_fijado": null
+      },
+      "duracion_s": 53,
+      "archivo": "nomina-enero-2027-dani-cobra-40-euros-menos.mp4",
+      "peso_mb": 48.7,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-30/nomina-enero-2027-dani-cobra-40-euros-menos.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-30/nomina-enero-2027-dani-cobra-40-euros-menos.jpg"
+     },
+     {
+      "id": "jubilacion-anticipada-420-euros-un-mes",
+      "rank": 29,
+      "puntuacion": null,
+      "hora": "2026-12-30T19:30+01:00",
+      "titulo": "Jubilación anticipada: 68 € más por paga si esperas un mes",
+      "descripcion": "Con 37 años cotizados y 2.000 € brutos, esperar un mes puede darte 68 € más por paga.\n\n#shorts #JubilaciónAnticipada #Pensión #Cotización",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Jubilación anticipada: 68 € más por paga si esperas un mes",
+       "descripcion": "Con 37 años cotizados y 2.000 € brutos, esperar un mes puede darte 68 € más por paga.\n\n#shorts #JubilaciónAnticipada #Pensión #Cotización",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Con 37 años cotizados y 2.000 € brutos, esperar un mes puede darte 68 € más por paga. #JubilaciónAnticipada #Pensión #Cotización #Jubilación",
+       "comentario_fijado": null
+      },
+      "duracion_s": 34,
+      "archivo": "jubilacion-anticipada-420-euros-un-mes.mp4",
+      "peso_mb": 10.9,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/jubilacion-anticipada-420-euros-un-mes.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/jubilacion-anticipada-420-euros-un-mes.jpg"
+     },
+     {
+      "id": "vacaciones-baja-dani-2025",
+      "rank": 30,
+      "puntuacion": null,
+      "hora": "2026-12-30T22:00+01:00",
+      "titulo": "¿Cuándo caducan las vacaciones que te pillaron de baja?",
+      "descripcion": "Una baja por enfermedad común dejó a Dani con 5 días de vacaciones de 2025 pendientes.\n\n#shorts #vacaciones #bajamedica #trabajo",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "¿Cuándo caducan las vacaciones que te pillaron de baja?",
+       "descripcion": "Una baja por enfermedad común dejó a Dani con 5 días de vacaciones de 2025 pendientes.\n\n#shorts #vacaciones #bajamedica #trabajo",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Una baja por enfermedad común dejó a Dani con 5 días de vacaciones de 2025 pendientes. #vacaciones #bajamedica #trabajo #plazos",
+       "comentario_fijado": null
+      },
+      "duracion_s": 51,
+      "archivo": "vacaciones-baja-dani-2025.mp4",
+      "peso_mb": 44.1,
+      "caduca": "2027-01-28",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-30/vacaciones-baja-dani-2025.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-30/vacaciones-baja-dani-2025.jpg"
+     },
+     {
+      "id": "viudedad-sin-casarse-cuando-basta-el-padron",
+      "rank": 31,
+      "puntuacion": null,
+      "hora": "2026-12-30T22:00+01:00",
+      "titulo": "Pensión de viudedad sin casarse: ¿cuándo basta el padrón?",
+      "descripcion": "Sin hijos en común, cinco años de padrón no bastan para cobrar la pensión de viudedad.\n\n#shorts #viudedad #parejadehecho #padrón",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Pensión de viudedad sin casarse: ¿cuándo basta el padrón?",
+       "descripcion": "Sin hijos en común, cinco años de padrón no bastan para cobrar la pensión de viudedad.\n\n#shorts #viudedad #parejadehecho #padrón",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Sin hijos en común, cinco años de padrón no bastan para cobrar la pensión de viudedad. #viudedad #parejadehecho #padrón #pensión",
+       "comentario_fijado": null
+      },
+      "duracion_s": 33,
+      "archivo": "viudedad-sin-casarse-cuando-basta-el-padron.mp4",
+      "peso_mb": 9.2,
+      "caduca": "2027-01-21",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/viudedad-sin-casarse-cuando-basta-el-padron.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/viudedad-sin-casarse-cuando-basta-el-padron.jpg"
+     },
+     {
+      "id": "jubilacion-1962-1969-un-mes-de-espera",
+      "rank": 32,
+      "puntuacion": null,
+      "hora": "2026-12-31T08:30+01:00",
+      "titulo": "Jubilación de 1962 a 1969: ¿a los 65, 67 o entre medias?",
+      "descripcion": "Para jubilarte cuentan los meses completos. Comenta CALCULADORA y te la envío por privado.\n\n#shorts #Jubilación #Pensiones #Cotización",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Jubilación de 1962 a 1969: ¿a los 65, 67 o entre medias?",
+       "descripcion": "Para jubilarte cuentan los meses completos. Comenta CALCULADORA y te la envío por privado.\n\n#shorts #Jubilación #Pensiones #Cotización",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Para jubilarte cuentan los meses completos. Comenta CALCULADORA y te la envío por privado. #Jubilación #Pensiones #Cotización #SeguridadSocial",
+       "comentario_fijado": null
+      },
+      "duracion_s": 34,
+      "archivo": "jubilacion-1962-1969-un-mes-de-espera.mp4",
+      "peso_mb": 7.7,
+      "caduca": "2027-01-29",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/jubilacion-1962-1969-un-mes-de-espera.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/jubilacion-1962-1969-un-mes-de-espera.jpg"
+     },
+     {
+      "id": "jubilacion-2027-mordisco-25-anos",
+      "rank": 33,
+      "puntuacion": null,
+      "hora": "2026-12-31T11:30+01:00",
+      "titulo": "Jubilación desde 2027 con 25 años cotizados ¿cuánto cobras?",
+      "descripcion": "Con 37 años cotizados alcanzas el 100 % desde 2027. 100 likes y hago la parte 2 con 15 y 20 años cotizados.\n\n#shorts #jubilación #pensión #cotización",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Jubilación desde 2027 con 25 años cotizados ¿cuánto cobras?",
+       "descripcion": "Con 37 años cotizados alcanzas el 100 % desde 2027. 100 likes y hago la parte 2 con 15 y 20 años cotizados.\n\n#shorts #jubilación #pensión #cotización",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Con 37 años cotizados alcanzas el 100 % desde 2027. 100 likes y hago la parte 2 con 15 y 20 años cotizados. #jubilación #pensión #cotización #2027",
+       "comentario_fijado": null
+      },
+      "duracion_s": 34,
+      "archivo": "jubilacion-2027-mordisco-25-anos.mp4",
+      "peso_mb": 11.4,
+      "caduca": "2027-01-29",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/jubilacion-2027-mordisco-25-anos.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/jubilacion-2027-mordisco-25-anos.jpg"
+     },
+     {
+      "id": "paro-concurso-539-540-dias",
+      "rank": 34,
+      "puntuacion": null,
+      "hora": "2026-12-31T14:30+01:00",
+      "titulo": "¿Cuántos meses de paro te tocan por 3 años cotizados?",
+      "descripcion": "Con 540 días cotizados te tocan 6 meses de paro. 100 likes y hago la parte 2 con otras dos preguntas.\n\n#shorts #paro #desempleo #cotizaciones",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "¿Cuántos meses de paro te tocan por 3 años cotizados?",
+       "descripcion": "Con 540 días cotizados te tocan 6 meses de paro. 100 likes y hago la parte 2 con otras dos preguntas.\n\n#shorts #paro #desempleo #cotizaciones",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Con 540 días cotizados te tocan 6 meses de paro. 100 likes y hago la parte 2 con otras dos preguntas. #paro #desempleo #cotizaciones #vacaciones",
+       "comentario_fijado": null
+      },
+      "duracion_s": 38,
+      "archivo": "paro-concurso-539-540-dias.mp4",
+      "peso_mb": 10.6,
+      "caduca": "2027-01-29",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/paro-concurso-539-540-dias.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/paro-concurso-539-540-dias.jpg"
+     },
+     {
+      "id": "viudedad-80-euros-por-paga",
+      "rank": 35,
+      "puntuacion": null,
+      "hora": "2026-12-31T19:30+01:00",
+      "titulo": "Viudedad del 52 % al 60 %: ¿quién puede pedir la mejora?",
+      "descripcion": "Si ya cobras viudedad al 52 % y cumples los requisitos, pide la mejora al 60 %.\n\n#shorts #viudedad #pensiones #SeguridadSocial",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Viudedad del 52 % al 60 %: ¿quién puede pedir la mejora?",
+       "descripcion": "Si ya cobras viudedad al 52 % y cumples los requisitos, pide la mejora al 60 %.\n\n#shorts #viudedad #pensiones #SeguridadSocial",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Si ya cobras viudedad al 52 % y cumples los requisitos, pide la mejora al 60 %. #viudedad #pensiones #SeguridadSocial #atrasos",
+       "comentario_fijado": null
+      },
+      "duracion_s": 36,
+      "archivo": "viudedad-80-euros-por-paga.mp4",
+      "peso_mb": 10.3,
+      "caduca": "2027-01-15",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/viudedad-80-euros-por-paga.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/viudedad-80-euros-por-paga.jpg"
+     },
+     {
+      "id": "sueldo-neto-2027-tabla-12-pagas",
+      "rank": 36,
+      "puntuacion": null,
+      "hora": "2026-12-31T22:00+01:00",
+      "titulo": "Sueldo neto en 2027: cuánto te llega al mes en 12 pagas",
+      "descripcion": "Estima tu neto en 12 pagas iguales. Comenta CALCULADORA y te la envío por privado.\n\n#shorts #SueldoNeto #Nómina #IRPF",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Sueldo neto en 2027: cuánto te llega al mes en 12 pagas",
+       "descripcion": "Estima tu neto en 12 pagas iguales. Comenta CALCULADORA y te la envío por privado.\n\n#shorts #SueldoNeto #Nómina #IRPF",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Estima tu neto en 12 pagas iguales. Comenta CALCULADORA y te la envío por privado. #SueldoNeto #Nómina #IRPF #12Pagas",
+       "comentario_fijado": null
+      },
+      "duracion_s": 35,
+      "archivo": "sueldo-neto-2027-tabla-12-pagas.mp4",
+      "peso_mb": 7.3,
+      "caduca": "2027-01-01",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/sueldo-neto-2027-tabla-12-pagas.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2026-12-31/sueldo-neto-2027-tabla-12-pagas.jpg"
+     },
+     {
+      "id": "cuenta-olvidada-20-anos",
+      "rank": 37,
+      "puntuacion": null,
+      "hora": "2027-01-01T12:30+01:00",
+      "titulo": "Cuenta olvidada: cuándo pasan tus 5.000 € al Estado",
+      "descripcion": "Antes de que venza el plazo de 20 años, reclama al banco tu derecho a disponer del dinero.\n\n#shorts #CuentaOlvidada #Bancos #Herencias",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Cuenta olvidada: cuándo pasan tus 5.000 € al Estado",
+       "descripcion": "Antes de que venza el plazo de 20 años, reclama al banco tu derecho a disponer del dinero.\n\n#shorts #CuentaOlvidada #Bancos #Herencias",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Antes de que venza el plazo de 20 años, reclama al banco tu derecho a disponer del dinero. #CuentaOlvidada #Bancos #Herencias #Ahorros",
+       "comentario_fijado": null
+      },
+      "duracion_s": 29,
+      "archivo": "cuenta-olvidada-20-anos.mp4",
+      "peso_mb": 8.7,
+      "caduca": "2027-01-30",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-01/cuenta-olvidada-20-anos.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-01/cuenta-olvidada-20-anos.jpg"
+     },
+     {
+      "id": "enero-efectivo-multa-fontanero-concurso",
+      "rank": 38,
+      "puntuacion": null,
+      "hora": "2027-01-01T16:00+01:00",
+      "titulo": "¿Qué multa te puede caer por pagar en efectivo al fontanero?",
+      "descripcion": "Si pagas 1.200 € en efectivo al fontanero, Hacienda puede exigirte los 300 € de multa.\n\n#shorts #efectivo #fontanero #Hacienda",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "¿Qué multa te puede caer por pagar en efectivo al fontanero?",
+       "descripcion": "Si pagas 1.200 € en efectivo al fontanero, Hacienda puede exigirte los 300 € de multa.\n\n#shorts #efectivo #fontanero #Hacienda",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Si pagas 1.200 € en efectivo al fontanero, Hacienda puede exigirte los 300 € de multa. #efectivo #fontanero #Hacienda #multa",
+       "comentario_fijado": null
+      },
+      "duracion_s": 32,
+      "archivo": "enero-efectivo-multa-fontanero-concurso.mp4",
+      "peso_mb": 10.3,
+      "caduca": "2027-01-30",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-01/enero-efectivo-multa-fontanero-concurso.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-01/enero-efectivo-multa-fontanero-concurso.jpg"
+     },
+     {
+      "id": "pension-minima-2027-tabla-por-paga",
+      "rank": 39,
+      "puntuacion": null,
+      "hora": "2027-01-01T19:30+01:00",
+      "titulo": "Pensión mínima de jubilación 2027: tabla por paga",
+      "descripcion": "Al pedir el complemento, puedes recuperar hasta tres meses si ya cumplías los requisitos.\n\n#shorts #Pensiones #Jubilación #PensiónMínima",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Pensión mínima de jubilación 2027: tabla por paga",
+       "descripcion": "Al pedir el complemento, puedes recuperar hasta tres meses si ya cumplías los requisitos.\n\n#shorts #Pensiones #Jubilación #PensiónMínima",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Al pedir el complemento, puedes recuperar hasta tres meses si ya cumplías los requisitos. #Pensiones #Jubilación #PensiónMínima #2027",
+       "comentario_fijado": null
+      },
+      "duracion_s": 33,
+      "archivo": "pension-minima-2027-tabla-por-paga.mp4",
+      "peso_mb": 9.1,
+      "caduca": "2027-01-15",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-01/pension-minima-2027-tabla-por-paga.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-01/pension-minima-2027-tabla-por-paga.jpg"
+     },
+     {
+      "id": "enero-herencia-deudas-mordisco",
+      "rank": 40,
+      "puntuacion": null,
+      "hora": "2027-01-02T12:30+01:00",
+      "titulo": "Herencia con deudas: ¿cuándo pones 30.000 € de tu bolsillo?",
+      "descripcion": "Aceptar a beneficio de inventario puede proteger tus ahorros de las deudas de la herencia.\n\n#shorts #herencia #deudas #notario",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Herencia con deudas: ¿cuándo pones 30.000 € de tu bolsillo?",
+       "descripcion": "Aceptar a beneficio de inventario puede proteger tus ahorros de las deudas de la herencia.\n\n#shorts #herencia #deudas #notario",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Aceptar a beneficio de inventario puede proteger tus ahorros de las deudas de la herencia. #herencia #deudas #notario #inventario",
+       "comentario_fijado": null
+      },
+      "duracion_s": 31,
+      "archivo": "enero-herencia-deudas-mordisco.mp4",
+      "peso_mb": 9.5,
+      "caduca": "2027-01-31",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-02/enero-herencia-deudas-mordisco.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-02/enero-herencia-deudas-mordisco.jpg"
+     },
+     {
+      "id": "enero-deuda-caduca-concurso",
+      "rank": 41,
+      "puntuacion": null,
+      "hora": "2027-01-02T16:00+01:00",
+      "titulo": "¿Cuándo prescribe una deuda de 2.000 € sin reclamar?",
+      "descripcion": "Revisa cuándo podían exigirte el pago, si te lo reclamaron y si reconociste la deuda.\n\n#shorts #deudas #prescripción #préstamos",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "¿Cuándo prescribe una deuda de 2.000 € sin reclamar?",
+       "descripcion": "Revisa cuándo podían exigirte el pago, si te lo reclamaron y si reconociste la deuda.\n\n#shorts #deudas #prescripción #préstamos",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Revisa cuándo podían exigirte el pago, si te lo reclamaron y si reconociste la deuda. #deudas #prescripción #préstamos #reclamaciones",
+       "comentario_fijado": null
+      },
+      "duracion_s": 32,
+      "archivo": "enero-deuda-caduca-concurso.mp4",
+      "peso_mb": 8.7,
+      "caduca": "2027-01-31",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-02/enero-deuda-caduca-concurso.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-02/enero-deuda-caduca-concurso.jpg"
+     },
+     {
+      "id": "despido-tabla-1500-euros-antiguedad",
+      "rank": 42,
+      "puntuacion": null,
+      "hora": "2027-01-02T19:30+01:00",
+      "titulo": "Indemnización por despido con 1.500 € al mes según tus años",
+      "descripcion": "Con 1.500 € brutos al mes y 10 años en la empresa, la indemnización por despido puede variar en 6.411 €.\n\n#shorts #despido #indemnización #antigüedad",
+      "hashtags": [],
+      "youtube": {
+       "titulo": "Indemnización por despido con 1.500 € al mes según tus años",
+       "descripcion": "Con 1.500 € brutos al mes y 10 años en la empresa, la indemnización por despido puede variar en 6.411 €.\n\n#shorts #despido #indemnización #antigüedad",
+       "comentario_fijado": null
+      },
+      "tiktok": {
+       "texto": "Con 1.500 € brutos al mes y 10 años en la empresa, la indemnización por despido puede variar en 6.411 €. #despido #indemnización #antigüedad #empleo",
+       "comentario_fijado": null
+      },
+      "duracion_s": 36,
+      "archivo": "despido-tabla-1500-euros-antiguedad.mp4",
+      "peso_mb": 8.2,
+      "caduca": "2027-01-31",
+      "yt": false,
+      "tt": false,
+      "url": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-02/despido-tabla-1500-euros-antiguedad.mp4",
+      "miniatura": "https://github.com/marcmancilla/panel-videos/releases/download/shorts-2027-01-02/despido-tabla-1500-euros-antiguedad.jpg"
+     }
+    ]
+   },
+   "historial": [
+    {
+     "fecha": "2026-12-05",
+     "titulo": "ITP para jóvenes 2027: de 6.000 a 16.000 € según tu comunidad",
+     "duracion_s": 835,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/W3WZ5SpkQgo/edit"
+    },
+    {
+     "fecha": "2026-12-04",
+     "titulo": "¿Burbuja en 2026? Un piso cuesta 8 años de renta (9,5 en 2007)",
+     "duracion_s": 713,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/Xvn921p8EbE/edit"
+    },
+    {
+     "fecha": "2026-12-03",
+     "titulo": "Aval ICO: no poner la entrada te cuesta 27.900 € más en intereses",
+     "duracion_s": 701,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/Jxsmn-Xn2hY/edit"
+    },
+    {
+     "fecha": "2026-12-02",
+     "titulo": "Pensiones 2027: subida del 3,5% y mínimas de hasta el 14,2%",
+     "duracion_s": 662,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/dJUihUvvZxA/edit"
+    },
+    {
+     "fecha": "2026-12-01",
+     "titulo": "Euríbor al 3,3%: cuánto sube tu hipoteca variable en diciembre",
+     "duracion_s": 603,
+     "shorts": 11,
+     "estado": "hecho",
+     "url": "https://studio.youtube.com/video/qNohT00_htQ/edit"
+    }
+   ],
+   "flujo": "shorts",
+   "preparacion": [],
+   "temas": {
+    "fecha": "2026-12-29",
+    "items": [
+     {
+      "tema": "Resolución de 22 de diciembre de 2026, del Congreso de los Diputados, por la que se ordena la publicación del Acuerdo de convalidación del Real Decreto-ley 46/2026, de 15 de diciembre, para la revalorización de las pensiones públicas y otras medidas urgentes en materia de Seguridad Social.",
+      "puntos": 8,
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27038",
+      "motivos": [
+       "sumario oficial reciente"
+      ]
+     },
+     {
+      "tema": "Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados, Impuesto sobre Sucesiones y Donaciones e Impuesto Especial sobre Determinados Medios de Transporte.",
+      "puntos": 7,
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27418",
+      "motivos": [
+       "sumario oficial reciente"
+      ]
+     },
+     {
+      "tema": "Por qué cambia la nómina de enero: retenciones y cotizaciones",
+      "puntos": 7,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de temporada"
+      ]
+     },
+     {
+      "tema": "El Gobierno prorroga hasta el 31 de enero el escudo social frente al contexto internacional inflacionista",
+      "puntos": 4,
+      "fuente": "La Moncloa",
+      "url": "https://www.lamoncloa.gob.es/consejodeministros/resumenes/Paginas/2026/211226-rueda-prensa-ministros.aspx?qfr=1",
+      "motivos": [
+       "noticia oficial del 2026-12-21"
+      ]
+     },
+     {
+      "tema": "¿Qué piso puedes comprar según tu TRABAJO? 💼",
+      "puntos": 4,
+      "fuente": "audiencia",
+      "url": null,
+      "motivos": [
+       "YouTube · veces_mediana=8.6 · 2026-11-23"
+      ]
+     },
+     {
+      "tema": "Deducciones por alquiler en la Renta: quién conserva la estatal y dónde mirar las autonómicas",
+      "puntos": 4,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de todo el año"
+      ]
+     },
+     {
+      "tema": "Aval público para la primera vivienda de jóvenes: quién puede pedirlo y qué parte cubre",
+      "puntos": 4,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de todo el año"
+      ]
+     },
+     {
+      "tema": "Qué datos revisar en el borrador de la Renta antes de confirmarlo",
+      "puntos": 4,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de todo el año"
+      ]
+     },
+     {
+      "tema": "Certificado energético: cuándo es obligatorio para vender o alquilar una vivienda",
+      "puntos": 4,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de todo el año"
+      ]
+     },
+     {
+      "tema": "Complemento de ayuda para la infancia: quién puede pedirlo aunque trabaje",
+      "puntos": 4,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de todo el año"
+      ]
+     },
+     {
+      "tema": "Qué euríbor se aplica cuando toca revisar una hipoteca variable",
+      "puntos": 4,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de todo el año"
+      ]
+     },
+     {
+      "tema": "Qué documentos debe darte el banco antes de firmar la hipoteca y con cuántos días de antelación",
+      "puntos": 4,
+      "fuente": "banco de temas",
+      "url": null,
+      "motivos": [
+       "tema de todo el año"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
