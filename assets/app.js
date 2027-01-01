@@ -570,14 +570,20 @@
   }
 
   function renderPreparacion(c) {
-    const p = c.preparacion || [];
+    const faltan = c.preparacion || [];
+    // Los ya terminados de la misma tirada siguen a la vista, para saber cuántos quedan.
+    const dia = faltan.length ? diaKey(D(faltan[0].hora)) : "";
+    const listos = ((c.shorts || {}).items || []).filter((x) => diaKey(D(x.hora)) === dia)
+      .map((x) => ({ titulo: x.titulo, hora: x.hora, etapa: "Listo", listo: true, fases: ((faltan[0] || {}).fases || []).map((f) => ({ ...f, estado: "hecho" })) }));
+    const p = faltan.length ? [...listos, ...faltan] : [];
     $("#preparacion").hidden = !p.length;
     pintar("#prep-lista", p.map((x) => `
       <div class="hrow">
         <span class="d">${fmtDia(D(x.hora))} · ${fmtHora(D(x.hora))}</span>
         <span class="tt" title="${esc(x.titulo)}">${esc(x.titulo)}</span>
-        <span class="m">Hora prevista</span>
-        <span class="pill ${x.revisar ? "error" : x.trabajando ? "en_curso" : ""}">${esc(x.etapa)}</span>
+        <span class="m">${x.listo ? "" : x.version > 1 ? `Versión ${esc(x.version)} del guion` : "Hora prevista"}</span>
+        <span class="pill ${x.revisar ? "error" : x.listo ? "hecho" : x.trabajando ? "en_curso" : ""}">${esc(x.etapa)}</span>
+        <ol class="fases">${(x.fases || []).map((f) => `<li class="${esc(f.estado)}">${esc(f.nombre)}</li>`).join("")}</ol>
       </div>`).join(""));
   }
 
@@ -721,7 +727,7 @@
       pc: { en_linea: true, bateria: 92, enchufado: true },
       canales: [
         {
-          id: "economia-personal", nombre: "Folio y Futuro", color: "#22c55e", activo: true,
+          id: "economia-personal", nombre: "Euros Claros", color: "#22c55e", activo: true,
           ejecucion: {
             fecha_video: hoy, tema: "Pensiones 2027: cuánto suben", estado: "en_curso", inicio: t(-74),
             agentes: [

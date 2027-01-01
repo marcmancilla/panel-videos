@@ -107,7 +107,7 @@ Cada día el PC crea una Release `shorts-AAAA-MM-DD` y sube los 6 Shorts (y su m
 Con `"flujo": "shorts"` el canal lleva además:
 
 - `shorts.items[]`: `youtube` y `tiktok` (textos por plataforma), `caduca` (fecha hasta la que valen los datos), `yt` y `tt` (ya subido) y, solo en el panel del PC, `muestra`.
-- `preparacion[]`: `titulo`, `etapa`, `trabajando`, `revisar` y `hora` prevista.
+- `preparacion[]`: `titulo`, `etapa`, `trabajando`, `revisar`, `hora` prevista, `version` del guion y `fases[]` (`nombre` y `estado`: `hecho`, `en_curso`, `pendiente` o `error`), el recorrido de cada Short entre los agentes.
 - `temas`: `fecha` e `items[]` con `tema`, `puntos`, `fuente`, `url` y `motivos`.
 - `ejecucion.estado` puede ser `pausa`.
 

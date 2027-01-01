@@ -45,6 +45,10 @@
   <main>
     <!-- Agentes: anillo 3D -->
     <section class="vista on" id="v-agentes">
+      <div id="preparacion" hidden>
+        <div class="section-head"><h2>En qué fase va cada Short</h2></div>
+        <div class="history card" id="prep-lista"></div>
+      </div>
       <div class="escena" id="escena" aria-label="Agentes del proceso. Toca uno para ver su ficha.">
         <div class="anillo" id="anillo">
           <div class="plataforma"></div>
@@ -71,10 +75,6 @@
       </div>
       <p class="hint" id="shorts-hint"></p>
       <div class="next card" id="next" hidden></div>
-      <div id="preparacion" hidden>
-        <div class="section-head"><h2>En preparación</h2></div>
-        <div class="history card" id="prep-lista"></div>
-      </div>
       <div class="shorts" id="shorts"></div>
     </section>
 

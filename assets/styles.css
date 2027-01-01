@@ -297,3 +297,19 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round
 .shorts .dia { grid-column: 1 / -1; margin: 8px 0 0; font-size: 15px; }
 .shorts .dia::first-letter { text-transform: uppercase; }
 @media (max-width: 720px) { .hrow { grid-template-columns: minmax(0, 1fr) auto; } }
+/* Recorrido de cada Short entre los agentes */
+#prep-lista .tt { white-space: normal; line-height: 1.3; }
+.fases { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.fases li { padding-top: 7px; border-top: 4px solid rgba(255, 255, 255, .14); color: var(--mute); font-size: 12px; font-weight: 600; line-height: 1.25; }
+.fases .hecho { border-color: var(--ok); color: var(--txt); }
+.fases .en_curso { border-color: var(--run); color: var(--run); animation: fase 1.4s ease-in-out infinite; }
+.fases .error { border-color: var(--err); color: var(--err); }
+@keyframes fase { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .fases .en_curso { animation: none; } }
+@media (max-width: 720px) {
+  #prep-lista .hrow { gap: 8px 12px; }
+  #prep-lista .tt { grid-column: 1 / -1; }
+  #prep-lista .m { order: 2; }
+  #prep-lista .pill { order: 1; justify-self: start; }
+  #prep-lista .fases { order: 3; margin-top: 4px; }
+}
